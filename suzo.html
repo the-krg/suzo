@@ -124,7 +124,6 @@
         </section>
 
         <section class="fifth">
-
             <div class="contrib-grid">
                 <article class="contrib-card">
                     <img class="contrib-card__image" src="assets/contribution-1.png" alt="Da Vinci Award">
@@ -165,6 +164,57 @@
                     </a>
                 </article>
             </div>
+
+            <h2 class="fifth__contact-title">CONTACT ME!</h2>
+        </section>
+
+        <section class="sixth">
+            <div class="sixth__actions">
+                <a class="sixth__pill" href="mailto:youremail@example.com">VIA EMAIL</a>
+                <a class="sixth__pill" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer">VIA LINKEDIN</a>
+            </div>
+
+            <p class="sixth__intro zt-ralewe">Here are some questions I can help you answer:</p>
+
+            <div class="sixth__qa-grid">
+                <div class="qa-col">
+                    <h3>ON AI &amp; VISUAL BIAS</h3>
+                    <ul>
+                        <li>Are the images your AI system generates reinforcing stereotypes?</li>
+                        <li>How can generative AI outcomes impact your users?</li>
+                        <li>Is your brand’s use of AI excluding or misrepresenting communities?</li>
+                    </ul>
+                </div>
+
+                <div class="qa-col">
+                    <h3>ON DESIGN &amp; UX</h3>
+                    <ul>
+                        <li>How do you communicate a complex idea visually, clearly, and without losing nuance?</li>
+                        <li>What outcomes should your platform, app, or brand solve first?</li>
+                        <li>What is missing in your product experience that users are not telling you directly?</li>
+                    </ul>
+                </div>
+
+                <div class="qa-col">
+                    <h3>ON CREATIVITY &amp; CONTENT STRATEGY</h3>
+                    <ul>
+                        <li>What trends and topics are worth sharing to bring visibility?</li>
+                        <li>How do you build a visual identity that feels consistent across platforms?</li>
+                        <li>How do you translate research or data into something people want to look at?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <div class="site-footer__top">
+                    <span>YOU CAN FIND ME AT</span>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                    <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                    <a href="#" aria-label="Behance">Behance</a>
+                    <a href="#" aria-label="Vimeo">Vimeo</a>
+                </div>
+                <p class="site-footer__copy">© 2026 SUZY.CREATING. ALL RIGHTS RESERVED.</p>
+            </footer>
         </section>
     </body>
     <style>
@@ -594,6 +644,130 @@
             width: 12px;
             height: 12px;
             object-fit: contain;
+        }
+
+        .fifth__contact-title {
+            margin: 2rem 0 0;
+            text-align: center;
+            color: #93032E;
+            font-size: 5rem;
+            line-height: 0.95;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .sixth {
+            width: 100%;
+            background: #93032E;
+            color: #F7F7F7;
+            padding: 2.5rem 8% 0;
+            box-sizing: border-box;
+        }
+
+        .sixth__actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .sixth__pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            background: #F7F7F7;
+            color: #93032E;
+            text-decoration: none;
+            font-size: 2rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .zt-ralewe {
+            font-family: "ZT Neue Ralewe", Georgia, "Times New Roman", serif;
+        }
+
+        .sixth__intro {
+            text-align: center;
+            font-size: 4rem;
+            margin: 1rem 0 2.5rem;
+            font-style: italic;
+        }
+
+        .sixth__qa-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .qa-col h3 {
+            margin: 0 0 0.8rem;
+            font-size: 2.4rem;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .qa-col ul {
+            margin: 0;
+            padding-left: 1rem;
+        }
+
+        .qa-col li {
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+            line-height: 1.35;
+            font-weight: 300;
+        }
+
+        .site-footer {
+            background: #0F1115;
+            margin: 0 -8%;
+            padding: 2.5rem 8% 1.5rem;
+        }
+
+        .site-footer__top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 2rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .site-footer__top a {
+            color: #F7F7F7;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .site-footer__copy {
+            margin: 2.5rem 0 0;
+            text-align: center;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 1100px) {
+            .fifth__contact-title {
+                font-size: 3rem;
+            }
+
+            .sixth__qa-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sixth__intro {
+                font-size: 2.4rem;
+            }
         }
 
         @media (max-width: 1100px) {

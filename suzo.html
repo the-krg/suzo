@@ -48,6 +48,124 @@
                 PROJECTS
             </p>
         </section>
+        <section class="third">
+            <article class="project-card">
+                <img src="assets/project-1.png" alt="Project 1 preview">
+                <div class="project-card__overlay">
+                    <h3>Project One</h3>
+                    <p>Brand identity + motion direction</p>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="assets/project-2.jpg" alt="Project 2 preview">
+                <div class="project-card__overlay">
+                    <h3>Project Two</h3>
+                    <p>UI/UX redesign for mobile experience</p>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="assets/project-3.png" alt="Project 3 preview">
+                <div class="project-card__overlay">
+                    <h3>Project Three</h3>
+                    <p>Content strategy + editorial system</p>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="assets/project-4.jpg" alt="Project 4 preview">
+                <div class="project-card__overlay">
+                    <h3>Project Four</h3>
+                    <p>Digital campaign and visual storytelling</p>
+                </div>
+            </article>
+        </section>
+        <section class="fourth">
+            <h2 class="fourth__title">BACKGROUND<br>&amp; EXPERIENCE</h2>
+
+            <div class="fourth__panel">
+                <p class="fourth__year" id="timelineYear">2016 — 2022年</p>
+                <p class="fourth__subtitle" id="timelineSubtitle">DESIGN BACHELOR’S DEGREE</p>
+                <p class="fourth__institution" id="timelineInstitution">
+                    @ FEDERAL UNIVERSITY OF TECHNOLOGY — PARANÁ (UTFPR) 🇧🇷
+                </p>
+                <p class="fourth__description" id="timelineDescription">
+                    Placeholder: degree summary, thesis title, and key outcomes for this selected year.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline__track">
+                        <div class="timeline__labels">
+                            <span>CREATING</span>
+                            <span>RESEARCHING</span>
+                        </div>
+
+                        <div class="timeline__line"></div>
+
+                        <div class="timeline__years">
+                            <button class="timeline__year-btn is-active is-mid" data-year="2016">2016</button>
+                            <button class="timeline__year-btn is-top" data-year="2017">2017</button>
+                            <button class="timeline__year-btn is-top" data-year="2018">2018</button>
+                            <button class="timeline__year-btn is-top" data-year="2019">2019</button>
+                            <button class="timeline__year-btn is-top" data-year="2020">2020</button>
+                            <button class="timeline__year-btn is-bottom" data-year="2021">2021</button>
+                            <button class="timeline__year-btn is-mid" data-year="2022">2022</button>
+                            <button class="timeline__year-btn is-mid" data-year="2023">2023</button>
+                            <button class="timeline__year-btn is-bottom" data-year="2024">2024</button>
+                            <button class="timeline__year-btn is-bottom" data-year="2025">2025</button>
+                            <button class="timeline__year-btn is-mid" data-year="2026">2026</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="fourth__next-title">CONTRIBUTIONS<br>&amp; RECOGNITIONS</h2>
+        </section>
+
+        <section class="fifth">
+
+            <div class="contrib-grid">
+                <article class="contrib-card">
+                    <img class="contrib-card__image" src="assets/contribution-1.png" alt="Da Vinci Award">
+                    <h3 class="contrib-card__title">DA VINCI AWARD FOR HIGHEST SCORE IN TOEIC</h3>
+                    <p class="contrib-card__type">LANGUAGE PROFICIENCY</p>
+                    <p class="contrib-card__desc">
+                        Placeholder description about the award and context of achievement.
+                    </p>
+                    <a class="contrib-card__link" href="#">
+                        READ MORE
+                        <img src="assets/Vector.png" alt="" aria-hidden="true">
+                    </a>
+                </article>
+
+                <article class="contrib-card">
+                    <img class="contrib-card__image" src="assets/contribution-2.png" alt="Research presentation">
+                    <h3 class="contrib-card__title">AI, BIAS &amp; PEACE STUDIES: RESEARCH PRESENTATION AT FORUM</h3>
+                    <p class="contrib-card__type">CONTRIBUTIONS TO RESEARCH COMMUNITY</p>
+                    <p class="contrib-card__desc">
+                        Placeholder description about presenting research and key discussion points.
+                    </p>
+                    <a class="contrib-card__link" href="#">
+                        READ MORE
+                        <img src="assets/Vector.png" alt="" aria-hidden="true">
+                    </a>
+                </article>
+
+                <article class="contrib-card">
+                    <img class="contrib-card__image" src="assets/contribution-3.png" alt="UN action project">
+                    <h3 class="contrib-card__title">UN ACTION: DESIGNING FOR A GLOBAL CRISIS</h3>
+                    <p class="contrib-card__type">GRAPHIC DESIGN, ILLUSTRATION</p>
+                    <p class="contrib-card__desc">
+                        Placeholder description about project impact and communication goals.
+                    </p>
+                    <a class="contrib-card__link" href="#">
+                        READ MORE
+                        <img src="assets/Vector.png" alt="" aria-hidden="true">
+                    </a>
+                </article>
+            </div>
+        </section>
     </body>
     <style>
         html {
@@ -174,5 +292,384 @@
             font-weight: <weight>;
             font-style: normal;
         }
+
+        .third {
+            width: 100%;
+            background: #F7F7F7;
+            padding: 4rem 8%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            box-sizing: border-box;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            min-height: 320px;
+            max-height: 364px;
+            background: #ddd;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .project-card__overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 17, 21, 0.65);
+            color: #F7F7F7;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .project-card:hover .project-card__overlay {
+            opacity: 1;
+        }
+
+        .project-card__overlay h3 {
+            margin: 0 0 0.35rem 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .project-card__overlay p {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        @media (max-width: 900px) {
+            .third {
+                grid-template-columns: 1fr;
+            }
+            .fourth__title,
+            .fourth__next-title {
+                font-size: 3rem;
+            }
+        }
+
+        .fourth {
+            width: 100%;
+            background: #B7BABD;
+            padding: 4rem 0 0;
+        }
+
+        .fourth__title {
+            margin: 0;
+            padding: 0 8% 2.5rem;
+            text-align: center;
+            font-size: 5rem;
+            line-height: 0.95;
+            letter-spacing: 0.08em;
+            color: #F7F7F7;
+            font-weight: 700;
+        }
+
+        .fourth__panel {
+            padding: 2.5rem 8% 3.5rem;
+            text-align: center;
+            color: #0F1115;
+        }
+
+        .fourth__year {
+            margin: 0;
+            font-size: 2rem;
+            color: #93032E;
+            letter-spacing: 0.08em;
+            font-weight: 400;
+        }
+
+        .fourth__subtitle {
+            margin: 0.5rem 0 0;
+            font-size: 1.2rem;
+            color: #93032E;
+            letter-spacing: 0.12em;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        .fourth__institution,
+        .fourth__description {
+            margin: 0.5rem auto 0;
+            max-width: 900px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+        }
+        .fourth__next-title {
+            margin: 0;
+            padding: 1.5rem 8% 0;
+            text-align: center;
+            font-size: 5rem;
+            line-height: 0.95;
+            letter-spacing: 0.08em;
+            color: #F7F7F7;
+            font-weight: 700;
+        }
+        .timeline {
+            margin-top: 3rem;
+        }
+
+        .timeline__labels {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: var(--timeline-label-width);
+            color: #93032E;
+            letter-spacing: 0.08em;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .timeline__labels span {
+            position: absolute;
+            left: 0;
+            white-space: nowrap;
+        }
+
+        .timeline__labels span:first-child {
+            transform: translateY(-2.1rem); /* above line */
+        }
+
+        .timeline__labels span:last-child {
+            transform: translateY(0.9rem); /* below line */
+        }
+
+        .timeline__track {
+            --timeline-label-width: 170px;
+            --timeline-label-gap: 1rem;
+            position: relative;
+            padding: 1.8rem 0 1.8rem calc(var(--timeline-label-width) + var(--timeline-label-gap));
+        }
+
+        .timeline__line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 2px;
+            background: #0F1115;
+        }
+
+        .timeline__years {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(11, minmax(48px, 1fr));
+            gap: 0.2rem;
+            align-items: center;
+        }
+
+        .timeline__year-btn {
+            border: none;
+            background: transparent;
+            color: #F7F7F7;
+            cursor: pointer;
+            font-family: "Roboto Condensed", sans-serif;
+            font-size: 1.05rem;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            padding: 0.15rem 0.2rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .timeline__year-btn.is-top {
+            transform: translateY(-1rem);
+        }
+
+        .timeline__year-btn.is-bottom {
+            transform: translateY(1rem);
+        }
+
+        .timeline__year-btn.is-mid {
+            transform: translateY(0);
+        }
+
+        .timeline__year-btn:hover,
+        .timeline__year-btn.is-active {
+            color: #93032E;
+            font-weight: 500;
+        }
+
+        .fifth {
+            width: 100%;
+            background: #F7F7F7;
+            padding: 0 8% 5rem;
+            box-sizing: border-box;
+        }
+
+        .fifth__title {
+            margin: 0;
+            padding: 1.5rem 0 2.5rem;
+            text-align: center;
+            font-size: 5rem;
+            line-height: 0.95;
+            letter-spacing: 0.08em;
+            color: #F7F7F7;
+            background: #B7BABD;
+            font-weight: 700;
+        }
+
+        .contrib-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.8rem;
+            margin-top: 2.5rem;
+        }
+
+        .contrib-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contrib-card__image {
+            width: 100%;
+            height: 262px; /* fixed height requested */
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .contrib-card__title {
+            margin: 1rem 0 0.7rem;
+            text-align: center;
+            color: #93032E;
+            font-size: 2rem;
+            line-height: 1.05;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .contrib-card__type {
+            margin: 0 0 0.9rem;
+            text-align: center;
+            color: #B7BABD;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .contrib-card__desc {
+            margin: 0 0 1rem;
+            color: #0F1115;
+            font-size: 1.8rem;
+            line-height: 1.35;
+            letter-spacing: 0.03em;
+            font-weight: 300;
+        }
+
+        .contrib-card__link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #0F1115;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .contrib-card__link img {
+            width: 12px;
+            height: 12px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 1100px) {
+            .contrib-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fifth__title {
+                font-size: 3rem;
+            }
+        }
     </style>
+    <script>
+        const timelineData = {
+            2016: {
+                year: "2016 — 2022年",
+                subtitle: "DESIGN BACHELOR’S DEGREE",
+                institution: "@ FEDERAL UNIVERSITY OF TECHNOLOGY — PARANÁ (UTFPR) 🇧🇷",
+                description: "Placeholder: start of degree, first studio projects, and visual communication foundations."
+            },
+            2018: {
+                year: "2018",
+                subtitle: "ACADEMIC + CREATIVE PRACTICE",
+                institution: "@ UNIVERSITY / INDEPENDENT PROJECTS",
+                description: "Placeholder: research-focused coursework and exploratory design work."
+            },
+            2020: {
+                year: "2020",
+                subtitle: "DIGITAL MEDIA FOCUS",
+                institution: "@ REMOTE COLLABORATIONS",
+                description: "Placeholder: UX process, content strategy, and digital product design."
+            },
+            2022: {
+                year: "2022",
+                subtitle: "CONCLUSION PROJECT",
+                institution: "@ UTFPR",
+                description: "Placeholder: thesis project and final presentation outcomes."
+            },
+            2024: {
+                year: "2024",
+                subtitle: "PROFESSIONAL EXPERIENCE",
+                institution: "@ STUDIO / FREELANCE",
+                description: "Placeholder: shipped projects, multidisciplinary work, and measurable impact."
+            },
+            2026: {
+                year: "2026",
+                subtitle: "CURRENT DIRECTION",
+                institution: "@ ONGOING",
+                description: "Placeholder: current research and next career goals."
+            }
+        };
+
+        const buttons = document.querySelectorAll(".timeline__year-btn");
+        const yearEl = document.getElementById("timelineYear");
+        const subtitleEl = document.getElementById("timelineSubtitle");
+        const institutionEl = document.getElementById("timelineInstitution");
+        const descriptionEl = document.getElementById("timelineDescription");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                buttons.forEach((b) => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+
+                const selectedYear = btn.dataset.year;
+                const data = timelineData[selectedYear] || {
+                    year: selectedYear,
+                    subtitle: "PLACEHOLDER TITLE",
+                    institution: "@ PLACEHOLDER INSTITUTION",
+                    description: "Placeholder: add timeline content for this year."
+                };
+
+                yearEl.textContent = data.year;
+                subtitleEl.textContent = data.subtitle;
+                institutionEl.textContent = data.institution;
+                descriptionEl.textContent = data.description;
+            });
+        });
+    </script>
 </html>

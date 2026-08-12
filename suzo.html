@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Suzo</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <section class="first">
+            <img class="swirl1" src="assets/swirl1.gif" alt="Suzy waving" width="600">
+            <img class="swirl2" src="assets/swirl2.gif" alt="Suzy waving" width="500">
+            <span class="first__title">suzy.creating</span>
+
+            <div class="first__intro hello">HELLO,</div>
+            <img src="assets/eyes.gif" alt="Suzy's profile picture" width="600">
+            <div class="first__intro imsuzy">I'm Suzy!</div>
+            <div class="first__bar">
+                <p class="first__bar_text">
+                    A Multidisciplinary  Designer & Researcher,
+                </p>
+            </div>
+        </section>
+        <section class="second">
+
+            <p class="about">
+                working across visual identity, UI/UX, motion, 
+                content strategy, and digital media. 
+                My practice combines making with critical thinking, 
+                exploring how design shapes meaning across cultural contexts; 
+                understanding not just how something should look, 
+                but what it should do, say, and mean for the people it's made for.</p>
+
+            <p class="about text-center">🇧🇷 based in 🇯🇵</p>
+
+            <p class="about text-center">UX · Visual Design · Content Strategy</p>
+
+            <p class="about text-center">
+                <button class="download-cv">
+                    Download CV
+                </button>
+            </p>
+
+            <p class="about text-center projects">
+                PROJECTS
+            </p>
+        </section>
+    </body>
+    <style>
+        html {
+            font-family: "Roboto Condensed", sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+
+        .swirl1 {
+            position: absolute;
+            top: 21vh;
+            left: -2vw;
+            z-index: 2;
+        }
+
+        .swirl2 {
+            position: absolute;
+            top: -10vh;
+            right: -10vw;
+            overflow: hidden;
+        }
+
+        .hello {
+            position: absolute;
+            top: 25vh;
+            left: 20%;
+        }
+
+        .imsuzy {
+            position: absolute;
+            top: 55vh;
+            right: 10%;
+        }
+
+        .first__bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #93032E;
+            z-index: 1;
+        }
+
+        .first__bar_text {
+            color: #F7F7F7;
+            padding-left: 8%;
+            font-size: 3rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .first {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            background: #F7F7F7;
+        }
+
+        .first__intro {
+            font-size: 7.25rem;
+            font-weight: 700;
+            color: #93032E;
+        }
+
+        .first__title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 101%;
+            margin-bottom: 1rem;
+            color: #0F1115;
+            position: absolute;
+            top: 2rem;
+        }
+        .second {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 70vh;
+            width: 100%;
+            background: #93032E;
+        }
+
+        .about {
+            width: 50%;
+            font-family: "Roboto Condensed", sans-serif;
+            font-size: 20px;
+            font-weight: 200;
+            letter-spacing: 12%;
+            color: #F7F7F7;
+        }
+
+        .download-cv {
+            background: #F7F7F7;
+            color: #93032E;
+            border: 2px solid #B7BABD;
+            border-radius: 62px;
+            padding: 16px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: 200;
+            text-transform: uppercase;
+            font-family: "Roboto Condensed", sans-serif;
+            letter-spacing: 12%;
+        }
+
+        .projects {
+            font-size: 96px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .roboto-condensed-<uniquifier> {
+            font-family: "Roboto Condensed", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: <weight>;
+            font-style: normal;
+        }
+    </style>
+</html>

@@ -130,7 +130,7 @@
                     <h3 class="contrib-card__title">DA VINCI AWARD FOR HIGHEST SCORE IN TOEIC</h3>
                     <p class="contrib-card__type">LANGUAGE PROFICIENCY</p>
                     <p class="contrib-card__desc">
-                        Placeholder description about the award and context of achievement.
+                        Soka University honors students that achieve high scores in language proficiency tests. During graduation ceremony, the students get to go on stage to receive the honors. 
                     </p>
                     <a class="contrib-card__link" href="#">
                         READ MORE
@@ -143,7 +143,7 @@
                     <h3 class="contrib-card__title">AI, BIAS &amp; PEACE STUDIES: RESEARCH PRESENTATION AT FORUM</h3>
                     <p class="contrib-card__type">CONTRIBUTIONS TO RESEARCH COMMUNITY</p>
                     <p class="contrib-card__desc">
-                        Placeholder description about presenting research and key discussion points.
+                        Presented the Master’s research at the Third Forum of Brazilian Researchers in Japan, contributing to discussions on technology, bias, and peace in digital environments.
                     </p>
                     <a class="contrib-card__link" href="#">
                         READ MORE
@@ -156,7 +156,7 @@
                     <h3 class="contrib-card__title">UN ACTION: DESIGNING FOR A GLOBAL CRISIS</h3>
                     <p class="contrib-card__type">GRAPHIC DESIGN, ILLUSTRATION</p>
                     <p class="contrib-card__desc">
-                        Placeholder description about project impact and communication goals.
+                        The graphic materials were selected by the UN, and it contributed to amplify public health messaging. It aimed to help circulate accessible information through digital platforms and communication channels during COVID-19.
                     </p>
                     <a class="contrib-card__link" href="#">
                         READ MORE
@@ -180,27 +180,18 @@
                 <div class="qa-col">
                     <h3>ON AI &amp; VISUAL BIAS</h3>
                     <ul>
-                        <li>Are the images your AI system generates reinforcing stereotypes?</li>
-                        <li>How can generative AI outcomes impact your users?</li>
-                        <li>Is your brand’s use of AI excluding or misrepresenting communities?</li>
+                        <li>Are the images your AI system generates reinforcing racial or gender stereotypes (even subtly)?</li>
+                        <li>How does generative AI outcomes can impact your users?</li>
+                        <li>Is your brand's use of AI-generated imagery excluding or misrepresenting certain communities?</li>
                     </ul>
                 </div>
 
                 <div class="qa-col">
                     <h3>ON DESIGN &amp; UX</h3>
                     <ul>
-                        <li>How do you communicate a complex idea visually, clearly, and without losing nuance?</li>
-                        <li>What outcomes should your platform, app, or brand solve first?</li>
-                        <li>What is missing in your product experience that users are not telling you directly?</li>
-                    </ul>
-                </div>
-
-                <div class="qa-col">
-                    <h3>ON CREATIVITY &amp; CONTENT STRATEGY</h3>
-                    <ul>
-                        <li>What trends and topics are worth sharing to bring visibility?</li>
-                        <li>How do you build a visual identity that feels consistent across platforms?</li>
-                        <li>How do you translate research or data into something people want to look at?</li>
+                        <li>How do you communicate a complex idea visually, clearly and without losing nuance?</li>
+                        <li>What are the outcomes for the problem that you want to resolve, a platform, an app, a brand? How can we develop and design it?</li>
+                        <li>What's missing in your product experience that users aren't telling you directly?</li>
                     </ul>
                 </div>
             </div>
@@ -208,11 +199,23 @@
             <footer class="site-footer">
                 <div class="site-footer__top">
                     <span>YOU CAN FIND ME AT</span>
-                    <a href="#" aria-label="Instagram">Instagram</a>
-                    <a href="#" aria-label="LinkedIn">LinkedIn</a>
-                    <a href="#" aria-label="Behance">Behance</a>
-                    <a href="#" aria-label="Vimeo">Vimeo</a>
+
+                    <div class="site-footer__icons">
+                        <a href="#" aria-label="Instagram">
+                            <img src="assets/icons/ig.svg" alt="" aria-hidden="true">
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <img src="assets/icons/in.svg" alt="" aria-hidden="true">
+                        </a>
+                        <a href="#" aria-label="Behance">
+                            <img src="assets/icons/be.svg" alt="" aria-hidden="true">
+                        </a>
+                        <a href="#" aria-label="Vimeo">
+                            <img src="assets/icons/vi.svg" alt="" aria-hidden="true">
+                        </a>
+                    </div>
                 </div>
+
                 <p class="site-footer__copy">© 2026 SUZY.CREATING. ALL RIGHTS RESERVED.</p>
             </footer>
         </section>
@@ -414,25 +417,38 @@
             }
         }
 
+        .first__title,
+        .first__intro,
+        .projects,
+        .fourth__title,
+        .fourth__next-title,
+        .contrib-card__title,
+        .fifth__contact-title,
+        .qa-col h3 {
+            letter-spacing: 0.2em;
+        }
+
         .fourth {
             width: 100%;
-            background: #B7BABD;
+            background: #F7F7F7;
             padding: 4rem 0 0;
         }
 
         .fourth__title {
-            margin: 0;
-            padding: 0 8% 2.5rem;
+            margin: 0 0 -1.1rem;
+            padding: 0 8%;
             text-align: center;
             font-size: 5rem;
-            line-height: 0.95;
-            letter-spacing: 0.08em;
-            color: #F7F7F7;
+            line-height: 0.9;
+            color: #B7BABD;
             font-weight: 700;
+            position: relative;
+            z-index: 2;
         }
 
         .fourth__panel {
-            padding: 2.5rem 8% 3.5rem;
+            background: #B7BABD;
+            padding: 3.25rem 8% 3.5rem;
             text-align: center;
             color: #0F1115;
         }
@@ -471,6 +487,7 @@
             letter-spacing: 0.08em;
             color: #F7F7F7;
             font-weight: 700;
+            background: #B7BABD;
         }
         .timeline {
             margin-top: 3rem;
@@ -601,10 +618,9 @@
             margin: 1rem 0 0.7rem;
             text-align: center;
             color: #93032E;
-            font-size: 2rem;
+            font-size: 32px;
             line-height: 1.05;
-            letter-spacing: 0.08em;
-            font-weight: 500;
+            font-weight: 400;
             text-transform: uppercase;
         }
 
@@ -612,19 +628,19 @@
             margin: 0 0 0.9rem;
             text-align: center;
             color: #B7BABD;
-            font-size: 1.05rem;
+            font-size: 20px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            font-weight: 300;
+            font-weight: 200;
         }
 
         .contrib-card__desc {
             margin: 0 0 1rem;
             color: #0F1115;
-            font-size: 1.8rem;
+            font-size: 20px;
             line-height: 1.35;
-            letter-spacing: 0.03em;
-            font-weight: 300;
+            letter-spacing: 0.15em;
+            font-weight: 200;
         }
 
         .contrib-card__link {
@@ -652,7 +668,6 @@
             color: #93032E;
             font-size: 5rem;
             line-height: 0.95;
-            letter-spacing: 0.08em;
             font-weight: 700;
             text-transform: uppercase;
         }
@@ -701,16 +716,15 @@
 
         .sixth__qa-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 2rem;
             margin-bottom: 3rem;
         }
 
         .qa-col h3 {
             margin: 0 0 0.8rem;
-            font-size: 2.4rem;
-            letter-spacing: 0.08em;
-            font-weight: 500;
+            font-size: 32px;
+            font-weight: 400;
             text-transform: uppercase;
         }
 
@@ -720,10 +734,12 @@
         }
 
         .qa-col li {
-            margin-bottom: 0.8rem;
-            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-size: 20px;
+            letter-spacing: 0.1em;
             line-height: 1.35;
-            font-weight: 300;
+            font-weight: 200;
+            list-style-type: "‣ ";
         }
 
         .site-footer {
@@ -740,6 +756,25 @@
             font-size: 2rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+        }
+
+        .site-footer__icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .site-footer__icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .site-footer__icons img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            display: block;
         }
 
         .site-footer__top a {

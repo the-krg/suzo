@@ -3,882 +3,1293 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Suzo</title>
-        <link rel="stylesheet" href="style.css">
+        <title>suzy.creating — Multidisciplinary Designer &amp; Researcher</title>
+        <meta name="description" content="Suzy — multidisciplinary designer &amp; researcher working across visual identity, UI/UX, motion, content strategy and digital media.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <section class="first">
-            <img class="swirl1" src="assets/swirl1.gif" alt="Suzy waving" width="600">
-            <img class="swirl2" src="assets/swirl2.gif" alt="Suzy waving" width="500">
-            <span class="first__title">suzy.creating</span>
+        <link rel="preload" href="assets/fonts/zt_neue_ralewe/ZTNeueRalewe-Italic.otf" as="font" type="font/otf" crossorigin>
+        <style>
+            /* ---------- Self-hosted serif ---------- */
+            @font-face {
+                font-family: "ZT Neue Ralewe";
+                src: url("assets/fonts/zt_neue_ralewe/ZTNeueRalewe-Italic.otf") format("opentype");
+                font-weight: 400;
+                font-style: italic;
+                font-display: swap;
+            }
 
-            <div class="first__intro hello">HELLO,</div>
-            <img src="assets/eyes.gif" alt="Suzy's profile picture" width="600">
-            <div class="first__intro imsuzy">I'm Suzy!</div>
-            <div class="first__bar">
-                <p class="first__bar_text">
-                    A Multidisciplinary  Designer & Researcher,
-                </p>
-            </div>
-        </section>
-        <section class="second">
+            @font-face {
+                font-family: "ZT Neue Ralewe";
+                src: url("assets/fonts/zt_neue_ralewe/ZTNeueRalewe-MediumItalic.otf") format("opentype");
+                font-weight: 500;
+                font-style: italic;
+                font-display: swap;
+            }
 
-            <p class="about">
-                working across visual identity, UI/UX, motion, 
-                content strategy, and digital media. 
-                My practice combines making with critical thinking, 
-                exploring how design shapes meaning across cultural contexts; 
-                understanding not just how something should look, 
-                but what it should do, say, and mean for the people it's made for.</p>
+            /* ---------- Tokens ---------- */
+            :root {
+                --red: #93032E;
+                --light: #F7F7F7;
+                --gray: #B7BABD;
+                --ink: #0F1115;
 
-            <p class="about text-center">🇧🇷 based in 🇯🇵</p>
+                --font-sans: "Roboto Condensed", "Arial Narrow", sans-serif;
+                --font-serif: "ZT Neue Ralewe", Georgia, "Times New Roman", serif;
 
-            <p class="about text-center">UX · Visual Design · Content Strategy</p>
+                --gutter: clamp(1.25rem, 8vw, 8rem);
+                --content-max: 1280px;
 
-            <p class="about text-center">
-                <button class="download-cv">
-                    Download CV
-                </button>
-            </p>
+                --title-size: clamp(2.75rem, 6.2vw, 5.5rem);
+            }
 
-            <p class="about text-center projects">
-                PROJECTS
-            </p>
-        </section>
-        <section class="third">
-            <article class="project-card">
-                <img src="assets/project-1.png" alt="Project 1 preview">
-                <div class="project-card__overlay">
-                    <h3>Project One</h3>
-                    <p>Brand identity + motion direction</p>
-                </div>
-            </article>
+            *, *::before, *::after {
+                box-sizing: border-box;
+            }
 
-            <article class="project-card">
-                <img src="assets/project-2.jpg" alt="Project 2 preview">
-                <div class="project-card__overlay">
-                    <h3>Project Two</h3>
-                    <p>UI/UX redesign for mobile experience</p>
-                </div>
-            </article>
+            html {
+                overflow-x: clip;
+                font-family: var(--font-sans);
+                scroll-behavior: smooth;
+                -webkit-text-size-adjust: 100%;
+            }
 
-            <article class="project-card">
-                <img src="assets/project-3.png" alt="Project 3 preview">
-                <div class="project-card__overlay">
-                    <h3>Project Three</h3>
-                    <p>Content strategy + editorial system</p>
-                </div>
-            </article>
+            body {
+                margin: 0;
+                padding: 0;
+                overflow-x: clip;
+                background: var(--light);
+                color: var(--ink);
+            }
 
-            <article class="project-card">
-                <img src="assets/project-4.jpg" alt="Project 4 preview">
-                <div class="project-card__overlay">
-                    <h3>Project Four</h3>
-                    <p>Digital campaign and visual storytelling</p>
-                </div>
-            </article>
-        </section>
-        <section class="fourth">
-            <h2 class="fourth__title">BACKGROUND<br>&amp; EXPERIENCE</h2>
+            img {
+                max-width: 100%;
+            }
 
-            <div class="fourth__panel">
-                <p class="fourth__year" id="timelineYear">2016 — 2022年</p>
-                <p class="fourth__subtitle" id="timelineSubtitle">DESIGN BACHELOR’S DEGREE</p>
-                <p class="fourth__institution" id="timelineInstitution">
-                    @ FEDERAL UNIVERSITY OF TECHNOLOGY — PARANÁ (UTFPR) 🇧🇷
-                </p>
-                <p class="fourth__description" id="timelineDescription">
-                    Placeholder: degree summary, thesis title, and key outcomes for this selected year.
-                </p>
+            .text-center {
+                text-align: center;
+            }
 
-                <div class="timeline">
-                    <div class="timeline__track">
-                        <div class="timeline__labels">
-                            <span>CREATING</span>
-                            <span>RESEARCHING</span>
-                        </div>
+            .serif-italic {
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-weight: 400;
+            }
 
-                        <div class="timeline__line"></div>
+            /* ---------- Section titles (half-hidden effect) ----------
+               The title sits at the bottom of a band and its lower part is
+               covered by the next block, whose background matches the text
+               colour — so the letters look "cut" by the section edge. */
+            .section-title-band {
+                position: relative;
+                z-index: 0;
+                text-align: center;
+                padding-top: clamp(3rem, 7vw, 6rem);
+            }
 
-                        <div class="timeline__years">
-                            <button class="timeline__year-btn is-active is-mid" data-year="2016">2016</button>
-                            <button class="timeline__year-btn is-top" data-year="2017">2017</button>
-                            <button class="timeline__year-btn is-top" data-year="2018">2018</button>
-                            <button class="timeline__year-btn is-top" data-year="2019">2019</button>
-                            <button class="timeline__year-btn is-top" data-year="2020">2020</button>
-                            <button class="timeline__year-btn is-bottom" data-year="2021">2021</button>
-                            <button class="timeline__year-btn is-mid" data-year="2022">2022</button>
-                            <button class="timeline__year-btn is-mid" data-year="2023">2023</button>
-                            <button class="timeline__year-btn is-bottom" data-year="2024">2024</button>
-                            <button class="timeline__year-btn is-bottom" data-year="2025">2025</button>
-                            <button class="timeline__year-btn is-mid" data-year="2026">2026</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            .section-title-band--light { background: var(--light); }
+            .section-title-band--gray  { background: var(--gray); }
+            .section-title-band--red   { background: var(--red); }
 
-            <h2 class="fourth__next-title">CONTRIBUTIONS<br>&amp; RECOGNITIONS</h2>
-        </section>
+            .section-title {
+                margin: 0 0 -0.3em;
+                padding: 0 1rem;
+                font-size: var(--title-size);
+                font-weight: 700;
+                line-height: 1;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+            }
 
-        <section class="fifth">
-            <div class="contrib-grid">
-                <article class="contrib-card">
-                    <img class="contrib-card__image" src="assets/contribution-1.png" alt="Da Vinci Award">
-                    <h3 class="contrib-card__title">DA VINCI AWARD FOR HIGHEST SCORE IN TOEIC</h3>
-                    <p class="contrib-card__type">LANGUAGE PROFICIENCY</p>
-                    <p class="contrib-card__desc">
-                        Soka University honors students that achieve high scores in language proficiency tests. During graduation ceremony, the students get to go on stage to receive the honors. 
-                    </p>
-                    <a class="contrib-card__link" href="#">
-                        READ MORE
-                        <img src="assets/Vector.png" alt="" aria-hidden="true">
-                    </a>
-                </article>
+            .section-title--gray  { color: var(--gray); }
+            .section-title--light { color: var(--light); }
+            .section-title--red   { color: var(--red); }
 
-                <article class="contrib-card">
-                    <img class="contrib-card__image" src="assets/contribution-2.png" alt="Research presentation">
-                    <h3 class="contrib-card__title">AI, BIAS &amp; PEACE STUDIES: RESEARCH PRESENTATION AT FORUM</h3>
-                    <p class="contrib-card__type">CONTRIBUTIONS TO RESEARCH COMMUNITY</p>
-                    <p class="contrib-card__desc">
-                        Presented the Master’s research at the Third Forum of Brazilian Researchers in Japan, contributing to discussions on technology, bias, and peace in digital environments.
-                    </p>
-                    <a class="contrib-card__link" href="#">
-                        READ MORE
-                        <img src="assets/Vector.png" alt="" aria-hidden="true">
-                    </a>
-                </article>
+            /* every block that follows a band paints over the title's lower part */
+            .covers-title {
+                position: relative;
+                z-index: 1;
+            }
 
-                <article class="contrib-card">
-                    <img class="contrib-card__image" src="assets/contribution-3.png" alt="UN action project">
-                    <h3 class="contrib-card__title">UN ACTION: DESIGNING FOR A GLOBAL CRISIS</h3>
-                    <p class="contrib-card__type">GRAPHIC DESIGN, ILLUSTRATION</p>
-                    <p class="contrib-card__desc">
-                        The graphic materials were selected by the UN, and it contributed to amplify public health messaging. It aimed to help circulate accessible information through digital platforms and communication channels during COVID-19.
-                    </p>
-                    <a class="contrib-card__link" href="#">
-                        READ MORE
-                        <img src="assets/Vector.png" alt="" aria-hidden="true">
-                    </a>
-                </article>
-            </div>
+            /* ---------- Side navigation ---------- */
+            .side-nav {
+                position: fixed;
+                top: clamp(1rem, 4vh, 2.5rem);
+                right: clamp(0.75rem, 3vw, 3rem);
+                z-index: 50;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.75rem 0.5rem;
+                border-radius: 999px;
+                background: rgba(183, 186, 189, 0.18);
+                color: var(--gray);
+                transition: background 0.3s ease, color 0.3s ease;
+            }
 
-            <h2 class="fifth__contact-title">CONTACT ME!</h2>
-        </section>
+            .side-nav.is-on-dark {
+                background: rgba(247, 247, 247, 0.16);
+                color: var(--light);
+            }
 
-        <section class="sixth">
-            <div class="sixth__actions">
-                <a class="sixth__pill" href="mailto:youremail@example.com">VIA EMAIL</a>
-                <a class="sixth__pill" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer">VIA LINKEDIN</a>
-            </div>
+            .side-nav a {
+                display: grid;
+                place-items: center;
+                width: 2.25rem;
+                height: 2.25rem;
+                border-radius: 50%;
+                color: inherit;
+                transition: background 0.2s ease, transform 0.2s ease;
+            }
 
-            <p class="sixth__intro zt-ralewe">Here are some questions I can help you answer:</p>
+            .side-nav a:hover,
+            .side-nav a:focus-visible {
+                background: rgba(147, 3, 46, 0.12);
+                transform: scale(1.08);
+            }
 
-            <div class="sixth__qa-grid">
-                <div class="qa-col">
-                    <h3>ON AI &amp; VISUAL BIAS</h3>
-                    <ul>
-                        <li>Are the images your AI system generates reinforcing racial or gender stereotypes (even subtly)?</li>
-                        <li>How does generative AI outcomes can impact your users?</li>
-                        <li>Is your brand's use of AI-generated imagery excluding or misrepresenting certain communities?</li>
-                    </ul>
-                </div>
+            .side-nav.is-on-dark a:hover,
+            .side-nav.is-on-dark a:focus-visible {
+                background: rgba(247, 247, 247, 0.18);
+            }
 
-                <div class="qa-col">
-                    <h3>ON DESIGN &amp; UX</h3>
-                    <ul>
-                        <li>How do you communicate a complex idea visually, clearly and without losing nuance?</li>
-                        <li>What are the outcomes for the problem that you want to resolve, a platform, an app, a brand? How can we develop and design it?</li>
-                        <li>What's missing in your product experience that users aren't telling you directly?</li>
-                    </ul>
-                </div>
-            </div>
+            .side-nav svg {
+                width: 20px;
+                height: 20px;
+                display: block;
+            }
 
-            <footer class="site-footer">
-                <div class="site-footer__top">
-                    <span>YOU CAN FIND ME AT</span>
+            /* ---------- 1. Hero ---------- */
+            .first {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+                height: 100svh;
+                min-height: 560px;
+                /* keep proportions sane on tall/portrait screens */
+                max-height: max(560px, min(1200px, 80vw));
+                width: 100%;
+                background: var(--light);
+                overflow: hidden;
+                isolation: isolate; /* keep the hero's z-index layers to itself */
+            }
 
-                    <div class="site-footer__icons">
-                        <a href="#" aria-label="Instagram">
-                            <img src="assets/icons/ig.svg" alt="" aria-hidden="true">
-                        </a>
-                        <a href="#" aria-label="LinkedIn">
-                            <img src="assets/icons/in.svg" alt="" aria-hidden="true">
-                        </a>
-                        <a href="#" aria-label="Behance">
-                            <img src="assets/icons/be.svg" alt="" aria-hidden="true">
-                        </a>
-                        <a href="#" aria-label="Vimeo">
-                            <img src="assets/icons/vi.svg" alt="" aria-hidden="true">
-                        </a>
-                    </div>
-                </div>
+            .first__title {
+                position: relative;
+                z-index: 6;
+                margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+                padding-left: 1em; /* balances trailing letter-spacing */
+                text-align: center;
+                font-size: clamp(1.1rem, 2.2vw, 2rem);
+                font-weight: 300;
+                letter-spacing: 1em;
+                color: var(--ink);
+            }
 
-                <p class="site-footer__copy">© 2026 SUZY.CREATING. ALL RIGHTS RESERVED.</p>
-            </footer>
-        </section>
-    </body>
-    <style>
-        html {
-            font-family: "Roboto Condensed", sans-serif;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-        
-        .text-center {
-            text-align: center;
-        }
+            .swirl2 {
+                position: absolute;
+                height: auto;
+                pointer-events: none;
+                width: clamp(260px, 30vw, 520px);
+                top: -9%;
+                right: -7%;
+                z-index: 0;
+            }
 
-        .swirl1 {
-            position: absolute;
-            top: 21vh;
-            left: -2vw;
-            z-index: 2;
-        }
+            /* Left swirl "weaves" through the red bar: the same GIF is drawn
+               twice. The lower copy sits under the bar (so the left hook dips
+               behind it); the upper copy sits over the bar but is clipped to the
+               bottom-right curve, which therefore runs on top of the red.
+               The box is anchored to the bar's top edge (stage bottom) so the
+               loop always touches it. Image y=600 of 671 lines up with the edge. */
+            .swirl1 {
+                --swirl-w: clamp(320px, 42vw, 720px);
+                position: absolute;
+                width: var(--swirl-w);
+                aspect-ratio: 759 / 671;
+                left: calc((100% - 100vw) / 2 - 3vw);
+                bottom: calc(var(--swirl-w) * -0.0935);
+                pointer-events: none;
+            }
 
-        .swirl2 {
-            position: absolute;
-            top: -10vh;
-            right: -10vw;
-            overflow: hidden;
-        }
+            .swirl1 img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+            }
 
-        .hello {
-            position: absolute;
-            top: 25vh;
-            left: 20%;
-        }
+            .swirl1__under {
+                z-index: 2;
+            }
 
-        .imsuzy {
-            position: absolute;
-            top: 55vh;
-            right: 10%;
-        }
+            .swirl1__over {
+                z-index: 4;
+                clip-path: inset(84% 0 0 52%);
+            }
 
-        .first__bar {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            background: #93032E;
-            z-index: 1;
-        }
+            .first__stage {
+                position: relative;
+                flex: 1 1 auto;
+                width: 100%;
+                max-width: var(--content-max);
+                margin: 0 auto;
+            }
 
-        .first__bar_text {
-            color: #F7F7F7;
-            padding-left: 8%;
-            font-size: 3rem;
-            font-weight: 300;
-            font-style: italic;
-        }
+            .first__portrait {
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 92%;
+                width: auto;
+                max-width: none;
+                z-index: 1;
+            }
 
-        .first {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            width: 100%;
-            background: #F7F7F7;
-        }
+            .first__intro {
+                position: absolute;
+                z-index: 5;
+                margin: 0;
+                font-size: clamp(4rem, 9.5vw, 9rem);
+                font-weight: 700;
+                line-height: 1;
+                letter-spacing: 0.01em;
+                color: var(--red);
+                white-space: nowrap;
+            }
 
-        .first__intro {
-            font-size: 7.25rem;
-            font-weight: 700;
-            color: #93032E;
-        }
+            .hello {
+                top: 14%;
+                left: 13%;
+            }
 
-        .first__title {
-            font-size: 2rem;
-            font-weight: 300;
-            letter-spacing: 101%;
-            margin-bottom: 1rem;
-            color: #0F1115;
-            position: absolute;
-            top: 2rem;
-        }
-        .second {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: 70vh;
-            width: 100%;
-            background: #93032E;
-        }
+            .imsuzy {
+                top: 58%;
+                right: 4%;
+            }
 
-        .about {
-            width: 50%;
-            font-family: "Roboto Condensed", sans-serif;
-            font-size: 20px;
-            font-weight: 200;
-            letter-spacing: 12%;
-            color: #F7F7F7;
-        }
+            .first__bar {
+                position: relative;
+                z-index: 3;
+                flex: 0 0 auto;
+                width: 100%;
+                background: var(--red);
+                padding: clamp(1.75rem, 4vh, 3rem) var(--gutter) 0;
+            }
 
-        .download-cv {
-            background: #F7F7F7;
-            color: #93032E;
-            border: 2px solid #B7BABD;
-            border-radius: 62px;
-            padding: 16px 40px;
-            font-size: 20px;
-            cursor: pointer;
-            font-weight: 200;
-            text-transform: uppercase;
-            font-family: "Roboto Condensed", sans-serif;
-            letter-spacing: 12%;
-        }
+            .first__bar_text {
+                margin: 0;
+                color: var(--light);
+                font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+                line-height: 1.2;
+            }
 
-        .projects {
-            font-size: 96px;
-            text-transform: uppercase;
-            font-weight: 500;
-        }
+            /* ---------- 2. About ---------- */
+            .second {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                background: var(--red);
+                position: relative;
+                box-shadow: 0 -2px 0 var(--red); /* hides the sub-pixel seam under the hero bar */
+                padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 0;
+            }
 
-        .roboto-condensed-<uniquifier> {
-            font-family: "Roboto Condensed", sans-serif;
-            font-optical-sizing: auto;
-            font-weight: <weight>;
-            font-style: normal;
-        }
+            .about {
+                width: 100%;
+                max-width: 760px;
+                margin: 0 0 1.75rem;
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                font-weight: 300;
+                line-height: 1.5;
+                letter-spacing: 0.12em;
+                color: var(--light);
+            }
 
-        .third {
-            width: 100%;
-            background: #F7F7F7;
-            padding: 4rem 8%;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
-            box-sizing: border-box;
-        }
+            .about--meta {
+                margin-bottom: 1.25rem;
+                text-transform: uppercase;
+            }
 
-        .project-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 16px;
-            min-height: 320px;
-            max-height: 364px;
-            background: #ddd;
-        }
+            .about--meta.no-caps {
+                text-transform: none;
+            }
 
-        .project-card img {
-            width: 100%;
-            height: 100%;
-            min-height: 320px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.35s ease;
-        }
+            .download-cv {
+                display: inline-block;
+                margin-top: 0.5rem;
+                background: var(--light);
+                color: var(--red);
+                border: 2px solid var(--gray);
+                border-radius: 62px;
+                padding: 0.9rem 2.5rem;
+                font-family: var(--font-sans);
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                font-weight: 300;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                text-decoration: none;
+                cursor: pointer;
+                transition: background 0.2s ease, color 0.2s ease;
+            }
 
-        .project-card__overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(15, 17, 21, 0.65);
-            color: #F7F7F7;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 1.5rem;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-        }
+            .download-cv:hover,
+            .download-cv:focus-visible {
+                background: var(--red);
+                color: var(--light);
+            }
 
-        .project-card:hover img {
-            transform: scale(1.04);
-        }
+            .second .section-title-band {
+                width: 100%;
+                padding-top: clamp(2rem, 5vw, 4rem);
+            }
 
-        .project-card:hover .project-card__overlay {
-            opacity: 1;
-        }
-
-        .project-card__overlay h3 {
-            margin: 0 0 0.35rem 0;
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .project-card__overlay p {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 300;
-        }
-
-        @media (max-width: 900px) {
+            /* ---------- 3. Projects ---------- */
             .third {
-                grid-template-columns: 1fr;
-            }
-            .fourth__title,
-            .fourth__next-title {
-                font-size: 3rem;
-            }
-        }
-
-        .first__title,
-        .first__intro,
-        .projects,
-        .fourth__title,
-        .fourth__next-title,
-        .contrib-card__title,
-        .fifth__contact-title,
-        .qa-col h3 {
-            letter-spacing: 0.2em;
-        }
-
-        .fourth {
-            width: 100%;
-            background: #F7F7F7;
-            padding: 4rem 0 0;
-        }
-
-        .fourth__title {
-            margin: 0 0 -1.1rem;
-            padding: 0 8%;
-            text-align: center;
-            font-size: 5rem;
-            line-height: 0.9;
-            color: #B7BABD;
-            font-weight: 700;
-            position: relative;
-            z-index: 2;
-        }
-
-        .fourth__panel {
-            background: #B7BABD;
-            padding: 3.25rem 8% 3.5rem;
-            text-align: center;
-            color: #0F1115;
-        }
-
-        .fourth__year {
-            margin: 0;
-            font-size: 2rem;
-            color: #93032E;
-            letter-spacing: 0.08em;
-            font-weight: 400;
-        }
-
-        .fourth__subtitle {
-            margin: 0.5rem 0 0;
-            font-size: 1.2rem;
-            color: #93032E;
-            letter-spacing: 0.12em;
-            font-weight: 300;
-            text-transform: uppercase;
-        }
-
-        .fourth__institution,
-        .fourth__description {
-            margin: 0.5rem auto 0;
-            max-width: 900px;
-            font-size: 1.1rem;
-            font-weight: 300;
-            letter-spacing: 0.04em;
-        }
-        .fourth__next-title {
-            margin: 0;
-            padding: 1.5rem 8% 0;
-            text-align: center;
-            font-size: 5rem;
-            line-height: 0.95;
-            letter-spacing: 0.08em;
-            color: #F7F7F7;
-            font-weight: 700;
-            background: #B7BABD;
-        }
-        .timeline {
-            margin-top: 3rem;
-        }
-
-        .timeline__labels {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            width: var(--timeline-label-width);
-            color: #93032E;
-            letter-spacing: 0.08em;
-            font-size: 1rem;
-            pointer-events: none;
-        }
-
-        .timeline__labels span {
-            position: absolute;
-            left: 0;
-            white-space: nowrap;
-        }
-
-        .timeline__labels span:first-child {
-            transform: translateY(-2.1rem); /* above line */
-        }
-
-        .timeline__labels span:last-child {
-            transform: translateY(0.9rem); /* below line */
-        }
-
-        .timeline__track {
-            --timeline-label-width: 170px;
-            --timeline-label-gap: 1rem;
-            position: relative;
-            padding: 1.8rem 0 1.8rem calc(var(--timeline-label-width) + var(--timeline-label-gap));
-        }
-
-        .timeline__line {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            height: 2px;
-            background: #0F1115;
-        }
-
-        .timeline__years {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(11, minmax(48px, 1fr));
-            gap: 0.2rem;
-            align-items: center;
-        }
-
-        .timeline__year-btn {
-            border: none;
-            background: transparent;
-            color: #F7F7F7;
-            cursor: pointer;
-            font-family: "Roboto Condensed", sans-serif;
-            font-size: 1.05rem;
-            font-weight: 300;
-            letter-spacing: 0.06em;
-            padding: 0.15rem 0.2rem;
-            transition: color 0.2s ease, transform 0.2s ease;
-        }
-
-        .timeline__year-btn.is-top {
-            transform: translateY(-1rem);
-        }
-
-        .timeline__year-btn.is-bottom {
-            transform: translateY(1rem);
-        }
-
-        .timeline__year-btn.is-mid {
-            transform: translateY(0);
-        }
-
-        .timeline__year-btn:hover,
-        .timeline__year-btn.is-active {
-            color: #93032E;
-            font-weight: 500;
-        }
-
-        .fifth {
-            width: 100%;
-            background: #F7F7F7;
-            padding: 0 8% 5rem;
-            box-sizing: border-box;
-        }
-
-        .fifth__title {
-            margin: 0;
-            padding: 1.5rem 0 2.5rem;
-            text-align: center;
-            font-size: 5rem;
-            line-height: 0.95;
-            letter-spacing: 0.08em;
-            color: #F7F7F7;
-            background: #B7BABD;
-            font-weight: 700;
-        }
-
-        .contrib-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.8rem;
-            margin-top: 2.5rem;
-        }
-
-        .contrib-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contrib-card__image {
-            width: 100%;
-            height: 262px; /* fixed height requested */
-            object-fit: cover;
-            border-radius: 8px;
-            display: block;
-        }
-
-        .contrib-card__title {
-            margin: 1rem 0 0.7rem;
-            text-align: center;
-            color: #93032E;
-            font-size: 32px;
-            line-height: 1.05;
-            font-weight: 400;
-            text-transform: uppercase;
-        }
-
-        .contrib-card__type {
-            margin: 0 0 0.9rem;
-            text-align: center;
-            color: #B7BABD;
-            font-size: 20px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-weight: 200;
-        }
-
-        .contrib-card__desc {
-            margin: 0 0 1rem;
-            color: #0F1115;
-            font-size: 20px;
-            line-height: 1.35;
-            letter-spacing: 0.15em;
-            font-weight: 200;
-        }
-
-        .contrib-card__link {
-            margin-top: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: #0F1115;
-            text-decoration: none;
-            letter-spacing: 0.08em;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            width: fit-content;
-        }
-
-        .contrib-card__link img {
-            width: 12px;
-            height: 12px;
-            object-fit: contain;
-        }
-
-        .fifth__contact-title {
-            margin: 2rem 0 0;
-            text-align: center;
-            color: #93032E;
-            font-size: 5rem;
-            line-height: 0.95;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .sixth {
-            width: 100%;
-            background: #93032E;
-            color: #F7F7F7;
-            padding: 2.5rem 8% 0;
-            box-sizing: border-box;
-        }
-
-        .sixth__actions {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-
-        .sixth__pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 220px;
-            padding: 0.85rem 1.5rem;
-            border-radius: 999px;
-            background: #F7F7F7;
-            color: #93032E;
-            text-decoration: none;
-            font-size: 2rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .zt-ralewe {
-            font-family: "ZT Neue Ralewe", Georgia, "Times New Roman", serif;
-        }
-
-        .sixth__intro {
-            text-align: center;
-            font-size: 4rem;
-            margin: 1rem 0 2.5rem;
-            font-style: italic;
-        }
-
-        .sixth__qa-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .qa-col h3 {
-            margin: 0 0 0.8rem;
-            font-size: 32px;
-            font-weight: 400;
-            text-transform: uppercase;
-        }
-
-        .qa-col ul {
-            margin: 0;
-            padding-left: 1rem;
-        }
-
-        .qa-col li {
-            margin-bottom: 1rem;
-            font-size: 20px;
-            letter-spacing: 0.1em;
-            line-height: 1.35;
-            font-weight: 200;
-            list-style-type: "‣ ";
-        }
-
-        .site-footer {
-            background: #0F1115;
-            margin: 0 -8%;
-            padding: 2.5rem 8% 1.5rem;
-        }
-
-        .site-footer__top {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            font-size: 2rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .site-footer__icons {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .site-footer__icons a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .site-footer__icons img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .site-footer__top a {
-            color: #F7F7F7;
-            text-decoration: none;
-            opacity: 0.9;
-        }
-
-        .site-footer__copy {
-            margin: 2.5rem 0 0;
-            text-align: center;
-            font-size: 1rem;
-            letter-spacing: 0.08em;
-            opacity: 0.6;
-        }
-
-        @media (max-width: 1100px) {
-            .fifth__contact-title {
-                font-size: 3rem;
+                width: 100%;
+                background: var(--light);
+                padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(2rem, 4vw, 3rem);
             }
 
-            .sixth__qa-grid {
-                grid-template-columns: 1fr;
+            .projects-grid {
+                max-width: var(--content-max);
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(1.25rem, 2.5vw, 2rem);
+            }
+
+            .project-card {
+                position: relative;
+                overflow: hidden;
+                border-radius: 8px;
+                aspect-ratio: 16 / 11;
+                background: #ddd;
+                border: 1px solid rgba(15, 17, 21, 0.08);
+            }
+
+            .project-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+
+            .project-card__overlay {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto 1fr;
+                align-items: start;
+                gap: 0.5rem 1rem;
+                padding: clamp(1rem, 2vw, 1.5rem);
+                background: rgba(247, 247, 247, 0.82);
+                -webkit-backdrop-filter: blur(2px);
+                backdrop-filter: blur(2px);
+                color: var(--ink);
+                opacity: 0;
+                transition: opacity 0.35s ease;
+            }
+
+            .project-card:hover img,
+            .project-card:focus-within img {
+                transform: scale(1.04);
+            }
+
+            .project-card:hover .project-card__overlay,
+            .project-card:focus-within .project-card__overlay {
+                opacity: 1;
+            }
+
+            .project-card__tag {
+                margin: 0;
+                max-width: 10em;
+                font-size: clamp(0.8rem, 1.1vw, 1rem);
+                font-weight: 300;
+                line-height: 1.3;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .project-card__tag--right {
+                justify-self: end;
+                text-align: right;
+            }
+
+            .project-card__title {
+                grid-column: 1 / -1;
+                align-self: center;
+                justify-self: center;
+                max-width: 14em;
+                margin: 0 0 2rem;
+                text-align: center;
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-weight: 500;
+                font-size: clamp(1.25rem, 2.2vw, 2rem);
+                line-height: 1.3;
+                color: var(--red);
+            }
+
+            /* ---------- 4. Background & experience ---------- */
+            .fourth__panel {
+                background: var(--gray);
+                padding: clamp(4rem, 8vw, 6rem) var(--gutter) clamp(1rem, 3vw, 2rem);
+                text-align: center;
+                color: var(--ink);
+            }
+
+            .fourth__year {
+                margin: 0;
+                font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+                font-weight: 400;
+                letter-spacing: 0.08em;
+                color: var(--red);
+            }
+
+            .fourth__details {
+                /* min-height is set from JS to the tallest entry so the
+                   timeline doesn't jump while hovering between years */
+                min-height: 9.5em;
+            }
+
+            .fourth__role {
+                margin: 0.5rem auto 0;
+                max-width: 900px;
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                font-weight: 300;
+                line-height: 1.45;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+
+            .fourth__subtitle {
+                color: var(--red);
+            }
+
+            .fourth__role.is-stacked .fourth__subtitle,
+            .fourth__role.is-stacked .fourth__institution {
+                display: block;
+            }
+
+            .fourth__description {
+                margin: 0.5rem auto 0;
+                max-width: 820px;
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                font-weight: 300;
+                line-height: 1.45;
+                letter-spacing: 0.1em;
+                white-space: pre-line;
+            }
+
+            .timeline {
+                max-width: var(--content-max);
+                margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+
+            .timeline__track {
+                --timeline-label-width: 150px;
+                --timeline-label-gap: 1rem;
+                position: relative;
+                min-width: 760px;
+                padding: 2.25rem 0 2.25rem calc(var(--timeline-label-width) + var(--timeline-label-gap));
+            }
+
+            .timeline__labels {
+                position: absolute;
+                left: 0;
+                top: 50%;
+                width: var(--timeline-label-width);
+                color: var(--red);
+                font-size: clamp(0.85rem, 1.1vw, 1rem);
+                font-weight: 300;
+                letter-spacing: 0.08em;
+                text-align: left;
+                pointer-events: none;
+            }
+
+            .timeline__labels span {
+                position: absolute;
+                left: 0;
+                white-space: nowrap;
+            }
+
+            .timeline__labels span:first-child {
+                transform: translateY(-2.1rem);
+            }
+
+            .timeline__labels span:last-child {
+                transform: translateY(0.9rem);
+            }
+
+            .timeline__line {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                height: 1px;
+                background: var(--ink);
+            }
+
+            .timeline__years {
+                position: relative;
+                z-index: 1;
+                display: grid;
+                grid-template-columns: repeat(11, minmax(48px, 1fr));
+                gap: 0.2rem;
+                align-items: center;
+            }
+
+            .timeline__year-btn {
+                border: none;
+                background: transparent;
+                color: var(--light);
+                cursor: pointer;
+                font-family: var(--font-sans);
+                font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+                font-weight: 300;
+                letter-spacing: 0.06em;
+                padding: 0.15rem 0.2rem;
+                transition: color 0.2s ease, transform 0.2s ease;
+            }
+
+            .timeline__year-btn.is-top    { transform: translateY(-1rem); }
+            .timeline__year-btn.is-bottom { transform: translateY(1rem); }
+            .timeline__year-btn.is-mid    { transform: translateY(0); }
+
+            .timeline__year-btn:hover,
+            .timeline__year-btn:focus-visible,
+            .timeline__year-btn.is-active {
+                color: var(--red);
+                font-weight: 500;
+            }
+
+            /* ---------- 5. Contributions ---------- */
+            .fifth {
+                width: 100%;
+                background: var(--light);
+                padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 0;
+            }
+
+            .contrib-grid {
+                max-width: var(--content-max);
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: clamp(1.25rem, 2.5vw, 2rem);
+            }
+
+            .contrib-card {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .contrib-card__image {
+                width: 100%;
+                aspect-ratio: 336 / 262;
+                height: auto;
+                object-fit: cover;
+                border-radius: 8px;
+                display: block;
+            }
+
+            .contrib-card__title {
+                margin: 1.25rem 0 0.6rem;
+                text-align: center;
+                color: var(--red);
+                font-size: clamp(1.4rem, 2.2vw, 2rem);
+                line-height: 1.12;
+                font-weight: 400;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+
+            .contrib-card__type {
+                margin: 0 0 1.25rem;
+                text-align: center;
+                color: var(--gray);
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                font-weight: 300;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            .contrib-card__desc {
+                margin: 0 0 1.25rem;
+                color: var(--ink);
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                line-height: 1.4;
+                letter-spacing: 0.08em;
+                font-weight: 300;
+            }
+
+            .contrib-card__link {
+                margin-top: auto;
+                align-self: flex-end;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                color: var(--ink);
+                text-decoration: none;
+                letter-spacing: 0.1em;
+                font-size: 0.85rem;
+                font-weight: 300;
+                text-transform: uppercase;
+            }
+
+            .contrib-card__link:hover,
+            .contrib-card__link:focus-visible {
+                color: var(--red);
+            }
+
+            .contrib-card__link small {
+                font-size: inherit;
+                margin-left: 0.4rem;
+                color: var(--gray);
+            }
+
+            .contrib-card__link img {
+                width: 14px;
+                height: 14px;
+                object-fit: contain;
+            }
+
+            .fourth__panel + .section-title-band {
+                box-shadow: 0 -2px 0 var(--gray);
+            }
+
+            .fifth .section-title-band {
+                margin: 0 calc(var(--gutter) * -1);
+            }
+
+            /* ---------- 6. Contact + footer ---------- */
+            .sixth {
+                width: 100%;
+                background: var(--red);
+                color: var(--light);
+                padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) 0;
+            }
+
+            .sixth__inner {
+                max-width: var(--content-max);
+                margin: 0 auto;
+            }
+
+            .sixth__actions {
+                display: flex;
+                gap: clamp(1rem, 2vw, 1.5rem);
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-bottom: clamp(2rem, 4vw, 3rem);
+            }
+
+            .sixth__pill {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: min(100%, clamp(220px, 26vw, 380px));
+                padding: 0.85rem 1.5rem;
+                border-radius: 999px;
+                border: 2px solid var(--gray);
+                background: var(--light);
+                color: var(--red);
+                text-decoration: none;
+                font-size: clamp(1.25rem, 2.2vw, 2rem);
+                font-weight: 400;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                transition: background 0.2s ease, color 0.2s ease;
+            }
+
+            .sixth__pill:hover,
+            .sixth__pill:focus-visible {
+                background: transparent;
+                color: var(--light);
             }
 
             .sixth__intro {
-                font-size: 2.4rem;
-            }
-        }
-
-        @media (max-width: 1100px) {
-            .contrib-grid {
-                grid-template-columns: 1fr;
+                text-align: center;
+                font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+                line-height: 1.2;
+                margin: 0 0 clamp(2rem, 4vw, 3rem);
             }
 
-            .fifth__title {
-                font-size: 3rem;
+            .sixth__qa-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(1.5rem, 4vw, 3rem);
+                padding-bottom: clamp(3rem, 5vw, 4.5rem);
             }
-        }
-    </style>
-    <script>
-        const timelineData = {
-            2016: {
-                year: "2016 — 2022年",
-                subtitle: "DESIGN BACHELOR’S DEGREE",
-                institution: "@ FEDERAL UNIVERSITY OF TECHNOLOGY — PARANÁ (UTFPR) 🇧🇷",
-                description: "Placeholder: start of degree, first studio projects, and visual communication foundations."
-            },
-            2018: {
-                year: "2018",
-                subtitle: "ACADEMIC + CREATIVE PRACTICE",
-                institution: "@ UNIVERSITY / INDEPENDENT PROJECTS",
-                description: "Placeholder: research-focused coursework and exploratory design work."
-            },
-            2020: {
-                year: "2020",
-                subtitle: "DIGITAL MEDIA FOCUS",
-                institution: "@ REMOTE COLLABORATIONS",
-                description: "Placeholder: UX process, content strategy, and digital product design."
-            },
-            2022: {
-                year: "2022",
-                subtitle: "CONCLUSION PROJECT",
-                institution: "@ UTFPR",
-                description: "Placeholder: thesis project and final presentation outcomes."
-            },
-            2024: {
-                year: "2024",
-                subtitle: "PROFESSIONAL EXPERIENCE",
-                institution: "@ STUDIO / FREELANCE",
-                description: "Placeholder: shipped projects, multidisciplinary work, and measurable impact."
-            },
-            2026: {
-                year: "2026",
-                subtitle: "CURRENT DIRECTION",
-                institution: "@ ONGOING",
-                description: "Placeholder: current research and next career goals."
+
+            .qa-col h3 {
+                margin: 0 0 1.25rem;
+                font-size: clamp(1.4rem, 2.2vw, 2rem);
+                font-weight: 400;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
             }
-        };
 
-        const buttons = document.querySelectorAll(".timeline__year-btn");
-        const yearEl = document.getElementById("timelineYear");
-        const subtitleEl = document.getElementById("timelineSubtitle");
-        const institutionEl = document.getElementById("timelineInstitution");
-        const descriptionEl = document.getElementById("timelineDescription");
+            .qa-col ul {
+                margin: 0;
+                padding-left: 1rem;
+            }
 
-        buttons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                buttons.forEach((b) => b.classList.remove("is-active"));
-                btn.classList.add("is-active");
+            .qa-col li {
+                margin-bottom: 1.25rem;
+                padding-left: 0.25rem;
+                font-size: clamp(1rem, 1.4vw, 1.25rem);
+                letter-spacing: 0.1em;
+                line-height: 1.4;
+                font-weight: 300;
+                list-style-type: "‣ ";
+            }
 
-                const selectedYear = btn.dataset.year;
-                const data = timelineData[selectedYear] || {
-                    year: selectedYear,
-                    subtitle: "PLACEHOLDER TITLE",
-                    institution: "@ PLACEHOLDER INSTITUTION",
-                    description: "Placeholder: add timeline content for this year."
-                };
+            .footer-spacer {
+                height: clamp(3rem, 9vw, 8rem);
+                background: var(--light);
+            }
 
-                yearEl.textContent = data.year;
-                subtitleEl.textContent = data.subtitle;
-                institutionEl.textContent = data.institution;
-                descriptionEl.textContent = data.description;
+            .site-footer {
+                background: var(--ink);
+                color: var(--light);
+                padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 1.5rem;
+            }
+
+            .site-footer__top {
+                max-width: var(--content-max);
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                gap: 1rem 1.5rem;
+                flex-wrap: wrap;
+                font-size: clamp(1.25rem, 2.2vw, 2rem);
+                font-weight: 400;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+
+            .site-footer__icons {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .site-footer__icons a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0.9;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+            }
+
+            .site-footer__icons a:hover,
+            .site-footer__icons a:focus-visible {
+                opacity: 1;
+                transform: translateY(-2px);
+            }
+
+            .site-footer__icons img {
+                width: clamp(26px, 2.4vw, 33px);
+                height: clamp(26px, 2.4vw, 33px);
+                object-fit: contain;
+                display: block;
+            }
+
+            .site-footer__copy {
+                margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+                text-align: center;
+                font-size: 0.85rem;
+                font-weight: 300;
+                letter-spacing: 0.1em;
+                opacity: 0.6;
+            }
+
+            /* ---------- Breakpoints ---------- */
+            @media (max-width: 1100px) {
+                .contrib-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            @media (max-width: 900px) {
+                .projects-grid,
+                .sixth__qa-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .first__portrait {
+                    height: 78%;
+                }
+
+                .hello {
+                    top: 8%;
+                    left: 6%;
+                }
+
+                .imsuzy {
+                    top: 64%;
+                    right: 4%;
+                }
+            }
+
+            @media (max-width: 700px) {
+                .contrib-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .first__title {
+                    letter-spacing: 0.5em;
+                    padding-left: 0.5em;
+                }
+
+                .side-nav {
+                    top: auto;
+                    bottom: 1rem;
+                    right: 0.75rem;
+                }
+
+                .section-title {
+                    font-size: clamp(1.9rem, 10vw, 2.75rem);
+                    letter-spacing: 0.08em;
+                    overflow-wrap: anywhere;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html { scroll-behavior: auto; }
+                *, *::before, *::after { transition: none !important; }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="side-nav" aria-label="Section navigation">
+            <a href="#top" aria-label="About" title="About">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
+            </a>
+            <a href="#projects" aria-label="Projects" title="Projects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1"/><path d="M12 15v3M8 21l4-3 4 3M12 2v2"/></svg>
+            </a>
+            <a href="#background" aria-label="Background &amp; experience" title="Background &amp; experience">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l5-5M4 14L14 4M4 19L19 4M9 19l10-10M14 19l5-5"/></svg>
+            </a>
+            <a href="#contributions" aria-label="Contributions &amp; recognitions" title="Contributions &amp; recognitions">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            <a href="#contact" aria-label="Contact" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+            </a>
+        </nav>
+
+        <header class="first" id="top" data-theme="light">
+            <img class="swirl2" src="assets/swirl2.gif" alt="" aria-hidden="true">
+            <p class="first__title">suzy.creating</p>
+
+            <div class="first__stage">
+                <div class="swirl1" aria-hidden="true">
+                    <img class="swirl1__under" src="assets/swirl1.gif" alt="">
+                    <img class="swirl1__over" src="assets/swirl1.gif" alt="">
+                </div>
+                <h1 class="first__intro hello">HELLO,</h1>
+                <img class="first__portrait" src="assets/eyes.gif" alt="Illustrated portrait of Suzy" width="1084" height="1157">
+                <p class="first__intro imsuzy" aria-hidden="false">I’m Suzy!</p>
+            </div>
+
+            <div class="first__bar">
+                <p class="first__bar_text serif-italic">
+                    A Multidisciplinary&nbsp; Designer &amp; Researcher,
+                </p>
+            </div>
+        </header>
+
+        <main>
+            <section class="second" id="about" data-theme="dark">
+                <p class="about">
+                    working across visual identity, UI/UX, motion, content strategy, and digital media.
+                    My practice combines making with critical thinking, exploring how design shapes
+                    meaning across cultural contexts; understanding not just how something should look,
+                    but what it should do, say, and mean for the people it’s made for.
+                </p>
+
+                <p class="about about--meta no-caps text-center">🇧🇷 based in 🇯🇵, Open for Remote</p>
+
+                <p class="about about--meta text-center">UX · Visual Design</p>
+
+                <p class="about text-center">
+                    <a class="download-cv" href="assets/files/CV%20Suzy%20Sakano%202026.pdf" download="CV Suzy Sakano 2026.pdf">Download CV</a>
+                </p>
+
+                <div class="section-title-band section-title-band--red" id="projects">
+                    <h2 class="section-title section-title--light">Projects</h2>
+                </div>
+            </section>
+
+            <section class="third covers-title" data-theme="light" aria-label="Projects">
+                <div class="projects-grid">
+                    <article class="project-card" tabindex="0">
+                        <img src="assets/project-1.png" alt="Portrait from Naomi Frigotto’s photography identity" loading="lazy">
+                        <div class="project-card__overlay">
+                            <p class="project-card__tag project-card__tag--left">Design &amp; Strategy</p>
+                            <p class="project-card__tag project-card__tag--right">Content Creation &amp; Social Media</p>
+                            <h3 class="project-card__title">Naomi Frigotto Photographer</h3>
+                        </div>
+                    </article>
+
+                    <article class="project-card" tabindex="0">
+                        <img src="assets/project-2.jpg" alt="Waraku Kanki 2025 logo on a green and yellow gradient" loading="lazy">
+                        <div class="project-card__overlay">
+                            <p class="project-card__tag project-card__tag--left">Branding Design</p>
+                            <p class="project-card__tag project-card__tag--right">Branding Design</p>
+                            <h3 class="project-card__title"><span lang="ja">ブラジル和楽歓喜会</span>: Brazilian Students’ group logo</h3>
+                        </div>
+                    </article>
+
+                    <article class="project-card" tabindex="0">
+                        <img src="assets/project-4.jpg" alt="Suzy presenting her master’s defense slide" loading="lazy">
+                        <div class="project-card__overlay">
+                            <p class="project-card__tag project-card__tag--left">Visual Analysis &amp; AI Ethics</p>
+                            <p class="project-card__tag project-card__tag--right">Master’s Degree</p>
+                            <h3 class="project-card__title">AI as a Cultural Mirror: Representation of Race and Gender in AI-Generated Images</h3>
+                        </div>
+                    </article>
+
+                    <article class="project-card" tabindex="0">
+                        <img src="assets/project-3.png" alt="Line-art self-portrait illustration with red and gray swirls" loading="lazy">
+                        <div class="project-card__overlay">
+                            <p class="project-card__tag project-card__tag--left">UI/UX</p>
+                            <p class="project-card__tag project-card__tag--right">Website</p>
+                            <h3 class="project-card__title">Portfolio: Presentation of my work</h3>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="fourth" id="background" data-theme="light">
+                <div class="section-title-band section-title-band--light">
+                    <h2 class="section-title section-title--gray">
+                        Background<br>&amp; Experience
+                    </h2>
+                </div>
+
+                <div class="fourth__panel covers-title" data-theme="dark">
+                    <div class="fourth__details" aria-live="polite">
+                        <p class="fourth__year" id="timelineYear">2016 — 2022年</p>
+                        <p class="fourth__role is-stacked" id="timelineRole">
+                            <span class="fourth__subtitle" id="timelineSubtitle">Design Bachelor’s Degree</span>
+                            <span class="fourth__institution" id="timelineInstitution">@ Federal University of Technology — Paraná (UTFPR) 🇧🇷</span>
+                        </p>
+                        <p class="fourth__description" id="timelineDescription">Conclusion Project (pt-BR): “From: Suzy; For: …”: The life experience of an Asian-Brazilian told in comics</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline__track">
+                            <div class="timeline__labels" aria-hidden="true">
+                                <span>CREATING</span>
+                                <span>RESEARCHING</span>
+                            </div>
+
+                            <div class="timeline__line"></div>
+
+                            <div class="timeline__years">
+                                <button class="timeline__year-btn is-active is-mid" data-year="2016" aria-pressed="true">2016</button>
+                                <button class="timeline__year-btn is-top" data-year="2017" aria-pressed="false">2017</button>
+                                <button class="timeline__year-btn is-top" data-year="2018" aria-pressed="false">2018</button>
+                                <button class="timeline__year-btn is-top" data-year="2019" aria-pressed="false">2019</button>
+                                <button class="timeline__year-btn is-top" data-year="2020" aria-pressed="false">2020</button>
+                                <button class="timeline__year-btn is-bottom" data-year="2021" aria-pressed="false">2021</button>
+                                <button class="timeline__year-btn is-mid" data-year="2022" aria-pressed="false">2022</button>
+                                <button class="timeline__year-btn is-mid" data-year="2023" aria-pressed="false">2023</button>
+                                <button class="timeline__year-btn is-bottom" data-year="2024" aria-pressed="false">2024</button>
+                                <button class="timeline__year-btn is-bottom" data-year="2025" aria-pressed="false">2025</button>
+                                <button class="timeline__year-btn is-mid" data-year="2026" aria-pressed="false">2026</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-band section-title-band--gray" id="contributions" data-theme="dark">
+                    <h2 class="section-title section-title--light">
+                        Contributions<br>&amp; Recognitions
+                    </h2>
+                </div>
+            </section>
+
+            <section class="fifth covers-title" data-theme="light" aria-label="Contributions and recognitions">
+                <div class="contrib-grid">
+                    <article class="contrib-card">
+                        <img class="contrib-card__image" src="assets/contribution-1.png" alt="Suzy holding the Da Vinci Award certificate" loading="lazy">
+                        <h3 class="contrib-card__title">Da Vinci Award for Highest Score in TOEIC</h3>
+                        <p class="contrib-card__type">Language Proficiency</p>
+                        <p class="contrib-card__desc">
+                            Soka University honors students that achieve high scores in language proficiency tests. During graduation ceremony, the students get to go on stage to receive the honors.
+                        </p>
+                        <a class="contrib-card__link" href="https://www.soka.ac.jp/en/campuslife/support/honor/" target="_blank" rel="noopener noreferrer">
+                            Read more
+                            <img src="assets/Vector.png" alt="" aria-hidden="true">
+                        </a>
+                    </article>
+
+                    <article class="contrib-card">
+                        <img class="contrib-card__image" src="assets/contribution-2.png" alt="Suzy presenting research at a forum" loading="lazy">
+                        <h3 class="contrib-card__title">AI, Bias &amp; Peace Studies: Research Presentation at Forum</h3>
+                        <p class="contrib-card__type">Contributions to Research Community</p>
+                        <p class="contrib-card__desc">
+                            Presented the Master’s research at the Third Forum of Brazilian Researchers in Japan, contributing to discussions on technology, bias, and peace in digital environments.
+                        </p>
+                        <a class="contrib-card__link" href="https://www.soka.ac.jp/en/academics/graduate/grad-ips/news_EN_grad-ips/2025/11/10181000-2-2-2-3-2-2/" target="_blank" rel="noopener noreferrer">
+                            Read more
+                            <img src="assets/Vector.png" alt="" aria-hidden="true">
+                        </a>
+                    </article>
+
+                    <article class="contrib-card">
+                        <img class="contrib-card__image" src="assets/contribution-3.png" alt="“Stop the spread” illustration made for the UN campaign" loading="lazy">
+                        <h3 class="contrib-card__title">UN Action: Designing for a Global Crisis</h3>
+                        <p class="contrib-card__type">Graphic Design, Illustration</p>
+                        <p class="contrib-card__desc">
+                            The graphic materials were selected by the UN, and it contributed to amplify public health messaging. It aimed to help circulate accessible information through digital platforms and communication channels during COVID-19.
+                        </p>
+                        <a class="contrib-card__link" href="https://www.utfpr.edu.br/noticias/curitiba/onu-seleciona-pecas-graficas-sobre-covid-19-produzidas-na-utfpr" target="_blank" rel="noopener noreferrer" hreflang="pt-BR">
+                            Read more <small>(PT - BR)</small>
+                            <img src="assets/Vector.png" alt="" aria-hidden="true">
+                        </a>
+                    </article>
+                </div>
+
+                <div class="section-title-band section-title-band--light" id="contact">
+                    <h2 class="section-title section-title--red">Contact me!</h2>
+                </div>
+            </section>
+
+            <section class="sixth covers-title" data-theme="dark" aria-label="Contact">
+                <div class="sixth__inner">
+                    <div class="sixth__actions">
+                        <a class="sixth__pill" href="mailto:sakanosuzy@gmail.com">Via email</a>
+                        <a class="sixth__pill" href="https://www.linkedin.com/in/sssuzy/" target="_blank" rel="noopener noreferrer">Via LinkedIn</a>
+                    </div>
+
+                    <p class="sixth__intro serif-italic">Here are some questions I can help you answer:</p>
+
+                    <div class="sixth__qa-grid">
+                        <div class="qa-col">
+                            <h3>On AI &amp; Visual Bias</h3>
+                            <ul>
+                                <li>Are the images your AI system generates reinforcing racial or gender stereotypes (even subtly)?</li>
+                                <li>How does generative AI outcomes can impact your users?</li>
+                                <li>Is your brand’s use of AI-generated imagery excluding or misrepresenting certain communities?</li>
+                            </ul>
+                        </div>
+
+                        <div class="qa-col">
+                            <h3>On Design &amp; UX</h3>
+                            <ul>
+                                <li>How do you communicate a complex idea visually, clearly and without losing nuance?</li>
+                                <li>What are the outcomes for the problem that you want to resolve, a platform, an app, a brand? How can we develop and design it?</li>
+                                <li>What’s missing in your product experience that users aren’t telling you directly?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="footer-spacer" aria-hidden="true" data-theme="light"></div>
+        </main>
+
+        <footer class="site-footer" data-theme="dark">
+            <div class="site-footer__top">
+                <span>You can find me at</span>
+
+                <div class="site-footer__icons">
+                    <a href="https://www.instagram.com/suzy.creating" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/ig.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a href="https://www.linkedin.com/in/sssuzy/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/in.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a href="https://www.behance.net/suzycreating" aria-label="Behance" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/be.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a href="https://vimeo.com/suzys" aria-label="Vimeo" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/vi.svg" alt="" aria-hidden="true">
+                    </a>
+                </div>
+            </div>
+
+            <p class="site-footer__copy">© <span id="year">2026</span> SUZY.CREATING. ALL RIGHTS RESERVED.</p>
+        </footer>
+
+        <script>
+            /* ---------- Timeline ----------
+               Each entry lists the years (buttons) it covers. Hovering, focusing
+               or clicking any of them shows the entry and highlights all its
+               years; the last selection stays visible when the pointer leaves.
+               `stacked: true` puts the institution on its own line (degrees);
+               otherwise "ROLE @ PLACE" sits on one line (jobs).
+               Use \n in descriptions for line breaks. */
+            const timelineEntries = [
+                {
+                    years: [2016],
+                    label: "2016 — 2022年",
+                    title: "Design Bachelor’s Degree",
+                    place: "@ Federal University of Technology — Paraná (UTFPR) 🇧🇷",
+                    stacked: true,
+                    description: "Conclusion Project (pt-BR): “From: Suzy; For: …”: The life experience of an Asian-Brazilian told in comics"
+                },
+                {
+                    years: [2017],
+                    label: "2017年",
+                    title: "Graphic Design Intern",
+                    place: "@ Brainbox Design for Business 🇧🇷",
+                    description: "Final art and printed materials.\nInDesign, Photoshop, Illustrator."
+                },
+                {
+                    years: [2018],
+                    label: "2018年",
+                    title: "Woodworking Intern",
+                    place: "@ UTFPR 🇧🇷",
+                    description: "Execution and development of woodworking projects.\nAssistance to students in the woodworking lab."
+                },
+                {
+                    years: [2019],
+                    label: "2019年",
+                    title: "Digital Design Intern",
+                    place: "@ b.drops 🇧🇷",
+                    description: "Motion graphics, image editing.\nAfter Effects, Photoshop, Illustrator."
+                },
+                {
+                    years: [2020],
+                    label: "2020年",
+                    title: "Video & Photography",
+                    place: "@ DIXI Ponto 🇧🇷",
+                    description: "Video editing, Motion Graphics, Assistant of internal events.\nAfter Effects, Adobe Premiere, Photoshop."
+                },
+                {
+                    years: [2021],
+                    label: "2021年",
+                    title: "Innovation & Research Intern",
+                    place: "@ IN.SIGHT 🇧🇷",
+                    description: "Interviews, Market Research, Presentation of data and insights.\nAnalysis of global (Eng) and Brazilian (pt-BR) data."
+                },
+                {
+                    years: [2022],
+                    label: "2022年",
+                    title: "UI/UX Designer & Research",
+                    place: "@ MarQ. 🇧🇷",
+                    description: "Quantitative and Qualitative Research.\nUI/UX website and app mobile. Figma, Fig.Jam."
+                },
+                {
+                    years: [2023],
+                    label: "2023年",
+                    title: "Designer & Talent Manager",
+                    place: "@ MarQ. 🇧🇷",
+                    description: "Gathering and analyzing data from the platform.\nGraphic Design, website’s UI.\nVideo editing and Motion Graphics."
+                },
+                {
+                    years: [2024, 2025, 2026],
+                    label: "2024 — 2026年",
+                    title: "Master’s Degree in International Peace Studies",
+                    place: "@ Soka University 🇯🇵",
+                    stacked: true,
+                    description: "Thesis: “AI as a Cultural Mirror: Representation of Race and Gender in AI-Generated Images”"
+                }
+            ];
+
+            const buttons = Array.from(document.querySelectorAll(".timeline__year-btn"));
+            const yearEl = document.getElementById("timelineYear");
+            const roleEl = document.getElementById("timelineRole");
+            const subtitleEl = document.getElementById("timelineSubtitle");
+            const institutionEl = document.getElementById("timelineInstitution");
+            const descriptionEl = document.getElementById("timelineDescription");
+
+            const entryForYear = (year) =>
+                timelineEntries.find((entry) => entry.years.includes(Number(year)));
+
+            let currentEntry = timelineEntries[0];
+
+            function showEntry(entry) {
+                if (!entry || entry === currentEntry) return;
+                currentEntry = entry;
+
+                yearEl.textContent = entry.label;
+                subtitleEl.textContent = entry.title;
+                institutionEl.textContent = (entry.stacked ? "" : " ") + entry.place;
+                roleEl.classList.toggle("is-stacked", Boolean(entry.stacked));
+                descriptionEl.textContent = entry.description;
+
+                buttons.forEach((b) => {
+                    const on = entry.years.includes(Number(b.dataset.year));
+                    b.classList.toggle("is-active", on);
+                    b.setAttribute("aria-pressed", String(on));
+                });
+            }
+
+            /* Reserve room for the tallest entry at the current width. */
+            const detailsEl = document.querySelector(".fourth__details");
+            function reserveDetailsHeight() {
+                const shown = currentEntry;
+                detailsEl.style.minHeight = "";
+                let max = 0;
+                timelineEntries.forEach((entry) => {
+                    currentEntry = null;
+                    showEntry(entry);
+                    max = Math.max(max, detailsEl.offsetHeight);
+                });
+                currentEntry = null;
+                showEntry(shown);
+                detailsEl.style.minHeight = max + "px";
+            }
+
+            buttons.forEach((btn) => {
+                const select = () => showEntry(entryForYear(btn.dataset.year));
+                btn.addEventListener("mouseenter", select);
+                btn.addEventListener("focus", select);
+                btn.addEventListener("click", select);
             });
-        });
-    </script>
+
+            let resizeTimer;
+            window.addEventListener("resize", () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(reserveDetailsHeight, 150);
+            });
+            document.fonts.ready.then(reserveDetailsHeight);
+
+            /* ---------- Side nav colour follows the section underneath ---------- */
+            const nav = document.querySelector(".side-nav");
+            const themed = Array.from(document.querySelectorAll("[data-theme]"));
+
+            function updateNavTheme() {
+                const navRect = nav.getBoundingClientRect();
+                const probeY = navRect.top + navRect.height / 2;
+                let theme = "light";
+                // the innermost (last in DOM order) element under the probe wins
+                for (const el of themed) {
+                    const r = el.getBoundingClientRect();
+                    if (r.top <= probeY && r.bottom >= probeY) theme = el.dataset.theme;
+                }
+                nav.classList.toggle("is-on-dark", theme === "dark");
+            }
+
+            let ticking = false;
+            window.addEventListener("scroll", () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    updateNavTheme();
+                    ticking = false;
+                });
+            }, { passive: true });
+            window.addEventListener("resize", updateNavTheme);
+            updateNavTheme();
+
+            document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
+    </body>
 </html>

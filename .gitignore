@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Local tooling (Claude preview server config)
+.claude/
+
+# Fonts: only commit the weights the site actually loads
+assets/fonts/zt_neue_ralewe/*
+!assets/fonts/zt_neue_ralewe/ZTNeueRalewe-Italic.otf
+!assets/fonts/zt_neue_ralewe/ZTNeueRalewe-MediumItalic.otf

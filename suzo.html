@@ -867,7 +867,605 @@
 
             @media (prefers-reduced-motion: reduce) {
                 html { scroll-behavior: auto; }
-                *, *::before, *::after { transition: none !important; }
+                *, *::before, *::after { transition: none !important; animation: none !important; }
+            }
+
+            /* =================================================================
+               Project modals
+               A <dialog> covers the viewport and scrolls; inside it sits one
+               rounded panel laid out on the Figma 1088px frame. Sizes use
+               --u (1 design px, scaled with the panel width) so the decorative
+               swirls and image overlaps keep their place at every width.
+               ================================================================= */
+            .project-card__link {
+                position: absolute;
+                inset: 0;
+                z-index: 2;
+                border-radius: inherit;
+            }
+
+            .project-card__link:focus-visible {
+                outline: 3px solid var(--red);
+                outline-offset: -3px;
+            }
+
+            .project-card--has-modal {
+                cursor: pointer;
+            }
+
+            html.modal-open {
+                overflow: hidden;
+            }
+
+            .pm {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                max-height: none;
+                margin: 0;
+                padding: clamp(1rem, 4vh, 2.5rem) 0;
+                border: 0;
+                background: transparent;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                color: var(--ink);
+            }
+
+            .pm::backdrop {
+                background: rgba(15, 17, 21, 0.72);
+            }
+
+            .pm[open] {
+                animation: pm-fade 0.25s ease;
+            }
+
+            .pm[open] .pm__panel {
+                animation: pm-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+
+            @keyframes pm-fade { from { opacity: 0; } }
+            @keyframes pm-rise { from { opacity: 0; transform: translateY(24px); } }
+
+            .pm__dismiss {
+                position: fixed;
+                top: 0.75rem;
+                right: 0.75rem;
+                z-index: 10;
+                display: grid;
+                place-items: center;
+                width: 2.75rem;
+                height: 2.75rem;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: var(--light);
+                color: var(--ink);
+                cursor: pointer;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            }
+
+            .pm__dismiss:hover { background: #fff; }
+
+            .pm__dismiss svg,
+            .pm-close svg {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
+
+            .pm__panel {
+                container: pm / inline-size;
+                position: relative;
+                width: min(1088px, 100% - 2 * clamp(0.75rem, 4vw, 6rem));
+                margin: 0 auto;
+                overflow: hidden;
+                border-radius: clamp(20px, 4.4vw, 48px);
+                background: var(--light);
+            }
+
+            .pm__panel > * {
+                --u: calc(100cqw / 1088);
+                --s: max(calc(100cqw / 1088), 0.6px);
+                --pad-x: 8.09%;
+            }
+
+            .pm-sr {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                margin: -1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            /* ---------- type ---------- */
+            :where(.pm) p,
+            :where(.pm) li {
+                margin: 0;
+                font-size: clamp(0.9375rem, 1.84cqw, 1.25rem);
+                font-weight: 300;
+                line-height: 1.3;
+                letter-spacing: 0.12em;
+            }
+
+            :where(.pm) p + p { margin-top: 1.3em; }
+
+            .pm-h {
+                margin: 0;
+                font-size: clamp(1.125rem, 2.95cqw, 2rem);
+                font-weight: 400;
+                line-height: 1.2;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .pm .pm-label {
+                margin: 0.15em 0 0;
+                font-size: clamp(0.6875rem, 1.47cqw, 1rem);
+                line-height: 1.3;
+                text-transform: uppercase;
+            }
+
+            .pm-heading { margin-bottom: calc(40 * var(--s)); }
+            .pm-heading--right { text-align: right; }
+            .pm-heading--center { text-align: center; }
+
+            /* big half-cut section titles: the lower part of the last line is
+               clipped, and the next section has the text colour as background */
+            .pm-cut {
+                height: calc(var(--lines, 1) * 1em - 0.28em);
+                margin: 0;
+                overflow: hidden;
+                font-size: clamp(2.25rem, 8.82cqw, 6rem);
+                font-weight: 700;
+                line-height: 1;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .pm .pm-big { font-size: clamp(1rem, 2.2cqw, 1.5rem); }
+            .c-red   { color: var(--red); }
+            .c-light { color: var(--light); }
+            .c-gray  { color: var(--gray); }
+            .c-ink   { color: var(--ink); }
+
+            .pm a { color: var(--red); text-decoration: none; }
+            .pm a:hover,
+            .pm a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+            /* ---------- sections ---------- */
+            .pm-sec {
+                position: relative;
+                padding: calc(84 * var(--s)) var(--pad-x);
+            }
+
+            .pm-sec > :not(.pm-swirl) {
+                position: relative;
+                z-index: 2;
+            }
+
+            .pm-sec--black { background: #000; color: var(--light); }
+            .pm-sec--ink   { background: var(--ink); color: var(--light); }
+            .pm-sec--gray  { background: var(--gray); }
+            .pm-sec--light { background: var(--light); }
+            .pm-sec--red   { background: var(--red); color: var(--light); }
+            .pm-sec--flush-bottom { padding-bottom: 0; }
+
+            .pm-swirl {
+                position: absolute;
+                z-index: 1;
+                left: calc(var(--x) * var(--u));
+                top: calc(var(--y) * var(--u));
+                width: calc(var(--w) * var(--u));
+                height: calc(var(--h) * var(--u));
+                max-width: none;
+                transform-origin: 0 0;
+                transform: var(--t, none);
+                object-fit: cover;
+                object-position: 0 0;
+                pointer-events: none;
+                user-select: none;
+            }
+
+            .pm-hero {
+                position: relative;
+                z-index: 3;
+                display: grid;
+                grid-template-columns: 1fr auto;
+                align-items: start;
+                aspect-ratio: 1088 / 516;
+                padding: calc(66 * var(--u)) var(--pad-x) 0;
+            }
+
+            .pm-hero__img {
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .pm-hero .pm-tag {
+                position: relative;
+                z-index: 2;
+                max-width: 12em;
+                text-transform: uppercase;
+            }
+
+            .pm-hero .pm-tag--right { max-width: 9.5em; }
+
+            .pm-img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .pm-framed {
+                border: calc(8 * var(--u)) solid var(--frame, var(--gray));
+                border-radius: calc(12 * var(--u));
+                background: var(--frame, var(--gray));
+            }
+
+            .pm-pill {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.9em;
+                margin-inline: auto;
+                padding: 0.85em 1.6em;
+                border-radius: 999px;
+                text-align: center;
+            }
+
+            .pm .pm-pill { text-transform: uppercase; }
+
+            .pm-grid {
+                display: grid;
+                grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+                gap: calc(var(--gy, 40) * var(--s)) calc(var(--gx, 40) * var(--u));
+            }
+
+            .pm-close-bar {
+                display: grid;
+                place-items: center;
+                height: calc(72 * var(--s));
+                min-height: 3rem;
+            }
+
+            .pm-close {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6em;
+                padding: 0.4em 1em;
+                border: 0;
+                border-radius: 999px;
+                background: transparent;
+                color: var(--ink);
+                font: 300 clamp(0.9375rem, 1.84cqw, 1.25rem) / 1 var(--font-sans);
+                letter-spacing: 0.12em;
+                cursor: pointer;
+            }
+
+            .pm-close:hover { background: rgba(15, 17, 21, 0.08); }
+
+            .pm-close:focus-visible,
+            .pm__dismiss:focus-visible {
+                outline: 2px solid var(--red);
+                outline-offset: 2px;
+            }
+
+            /* ---------- Naomi ---------- */
+            .naomi-intro .pm-img {
+                width: calc(843 * var(--u));
+                margin: calc(58 * var(--s)) auto 0;
+            }
+
+            .naomi-questions .pm-pill {
+                min-height: calc(110 * var(--u));
+                margin: 0;
+                padding: 0.6em 1.4em;
+                background: var(--red);
+                color: var(--light);
+            }
+
+            .naomi-stories {
+                --cols: 3;
+                --gx: 52;
+                margin: calc(16 * var(--s)) calc(-28 * var(--u)) 0;
+            }
+
+            .naomi-concept {
+                width: calc(597 * var(--u));
+                min-height: calc(168 * var(--u));
+                margin-top: calc(60 * var(--s));
+                padding: 1em 2.6em;
+                background: var(--gray);
+                color: var(--red);
+            }
+
+            .naomi-concept strong { font-weight: 600; }
+
+            .naomi-post {
+                display: grid;
+                grid-template-columns: calc(433 * var(--u)) 1fr;
+                gap: calc(84 * var(--u));
+                align-items: center;
+                margin: calc(110 * var(--s)) calc(-4 * var(--u)) 0;
+            }
+
+            .naomi-post__media { position: relative; }
+
+            .naomi-post__phone {
+                position: absolute;
+                left: calc(188 * var(--u));
+                top: calc(358 * var(--u));
+                width: calc(352.6 * var(--u));
+                height: calc(342.3 * var(--u));
+                max-width: none;
+                transform-origin: 0 0;
+                transform: matrix(0.968445, -0.249226, 0.249683, 0.968328, 0, 0);
+            }
+
+            .naomi-post__text { padding-top: calc(60 * var(--s)); }
+
+            .naomi-post__text p { max-width: calc(400 * var(--u)); margin-left: auto; }
+
+            .naomi-content-title { margin-top: calc(210 * var(--s)); }
+
+            .naomi-trust-pill {
+                width: calc(596 * var(--u));
+                min-height: calc(58 * var(--u));
+                margin-top: calc(72 * var(--s));
+                padding: 0.4em 1.5em;
+                background: var(--gray);
+                color: var(--red);
+            }
+
+            .naomi-pillars {
+                margin-top: calc(40 * var(--s));
+                --gx: 40;
+            }
+
+            .naomi-pillars > div + div::before {
+                content: "";
+                position: absolute;
+                left: calc(-20 * var(--u));
+                top: calc(16 * var(--u));
+                bottom: calc(18 * var(--u));
+                border-left: 1px solid var(--light);
+            }
+
+            .naomi-pillars > div { position: relative; }
+
+            .naomi-pillars .pm-pill {
+                width: fit-content;
+                min-height: calc(64 * var(--u));
+                margin-bottom: calc(36 * var(--s));
+                padding: 0.4em 1.5em;
+                background: var(--gray);
+                color: var(--red);
+            }
+
+            .naomi-pillars .pm-pill svg {
+                flex: none;
+                width: 1.3em;
+                height: 1.3em;
+                color: var(--light);
+            }
+
+            .naomi-notion {
+                width: calc(886 * var(--u));
+                margin: calc(56 * var(--s)) auto 0;
+                --frame: #fff;
+            }
+
+            .naomi-profile {
+                display: grid;
+                grid-template-columns: calc(394 * var(--u)) calc(431 * var(--u));
+                justify-content: space-between;
+                align-items: center;
+                gap: calc(82 * var(--u));
+            }
+
+            .naomi-profile__media { position: relative; --frame: var(--light); }
+
+            .naomi-profile__phone {
+                position: absolute;
+                left: calc(305.5 * var(--u));
+                top: calc(193.9 * var(--u));
+                width: calc(225.4 * var(--u));
+                height: calc(306.1 * var(--u));
+                max-width: none;
+                transform-origin: 0 0;
+                transform: matrix(0.944553, 0.328358, -0.328612, 0.944465, 0, 0);
+            }
+
+            .pm-thanks {
+                padding-block: calc(96 * var(--s)) calc(80 * var(--s));
+                text-align: center;
+            }
+
+            .pm-thanks p { max-width: calc(690 * var(--u)); margin-inline: auto; }
+
+            .pm-thanks .pm-big { max-width: calc(900 * var(--u)); }
+
+            /* ---------- Waraku Kanki ---------- */
+            .waraku-title {
+                margin: 0;
+                font-weight: 300;
+                font-size: clamp(1.5rem, 4.41cqw, 3rem);
+                line-height: 1.375;
+                letter-spacing: 0;
+            }
+
+            .waraku-title span { display: block; }
+
+            .waraku-title .serif-italic { font-weight: 500; }
+
+            .waraku-intro .waraku-lede {
+                max-width: calc(597 * var(--u));
+                margin: calc(40 * var(--s)) 0 0 auto;
+            }
+
+            .waraku-question {
+                width: calc(596 * var(--u));
+                min-height: calc(110 * var(--u));
+                margin-top: calc(50 * var(--s));
+                padding: 0.6em 2.2em;
+                background: var(--light);
+                color: var(--red);
+            }
+
+            .waraku-views { --cols: 3; margin-bottom: calc(90 * var(--s)); }
+
+            .waraku-views > div { position: relative; }
+
+            .waraku-views > div + div::before {
+                content: "";
+                position: absolute;
+                left: calc(-20 * var(--u));
+                top: calc(40 * var(--u));
+                height: calc(352 * var(--u));
+                border-left: 2px solid var(--red);
+            }
+
+            .waraku-views ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: calc(24 * var(--s));
+                margin: calc(40 * var(--s)) 0 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .waraku-views li {
+                padding: 0.7em 1.5em;
+                border: 1px solid var(--red);
+                border-radius: 999px;
+                text-align: center;
+                text-transform: uppercase;
+            }
+
+            .waraku-views li.is-gray { border-color: var(--gray); }
+
+            .waraku-views .waraku-note {
+                margin-top: calc(40 * var(--s));
+                font-style: italic;
+                text-align: center;
+            }
+
+            .waraku-sketches {
+                display: grid;
+                grid-template-columns: calc(597 * var(--u)) 1fr;
+                gap: calc(40 * var(--u));
+                align-items: center;
+                margin-top: calc(70 * var(--s));
+            }
+
+            .waraku-sketches .pm-img { border-radius: calc(8 * var(--u)); }
+
+            .waraku-sketches .pm-label,
+            .waraku-alternatives .pm-label { color: rgba(247, 247, 247, 0.6); }
+
+            .waraku-alternatives {
+                --cols: 3;
+                align-items: center;
+                margin-top: calc(80 * var(--s));
+            }
+
+            .waraku-alternatives .pm-heading { margin-bottom: calc(16 * var(--s)); }
+
+            .waraku-logos { --cols: 3; }
+
+            .waraku-logos .pm-img + p { margin-top: calc(48 * var(--s)); text-transform: uppercase; }
+            .waraku-logos p + p { margin-top: calc(30 * var(--s)); }
+
+            .waraku-shirts {
+                width: calc(936 * var(--u));
+                margin: calc(20 * var(--s)) auto 0;
+            }
+
+            .waraku-shirts-title { margin-top: calc(-64 * var(--u)); }
+
+            .waraku-application {
+                display: grid;
+                grid-template-columns: calc(428 * var(--u)) 1fr;
+                gap: calc(44 * var(--u));
+                align-items: center;
+                margin-top: calc(90 * var(--s));
+            }
+
+            .waraku-application__groups .pm-img {
+                --frame: var(--gray);
+                border-radius: calc(4 * var(--u));
+            }
+
+            .waraku-application__groups .pm-img + .pm-img { margin-top: calc(-6 * var(--u)); }
+
+            .waraku-leaders {
+                --gx: 24;
+                --gy: 24;
+                margin: calc(90 * var(--s)) calc(-2.5 * var(--u)) calc(50 * var(--s));
+            }
+
+            .waraku-leaders .pm-img { border-radius: calc(8 * var(--u)); }
+
+            @container pm (max-width: 700px) {
+                .pm__panel > * { --pad-x: 6%; }
+
+                .pm-grid,
+                .naomi-post,
+                .naomi-profile,
+                .waraku-sketches,
+                .waraku-application,
+                .waraku-alternatives,
+                .waraku-logos {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 2rem;
+                }
+
+                .naomi-stories,
+                .waraku-leaders {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 0.75rem;
+                    margin-inline: 0;
+                }
+
+                .naomi-stories > :last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
+
+                .naomi-concept,
+                .naomi-trust-pill,
+                .waraku-question,
+                .naomi-notion,
+                .waraku-shirts,
+                .naomi-intro .pm-img { width: 100%; }
+
+                .naomi-post__media,
+                .naomi-profile__media { width: 85%; }
+
+                .naomi-post__phone { left: 55%; top: 62%; width: 60%; height: auto; }
+                .naomi-profile__phone { left: 70%; top: 45%; width: 40%; height: auto; }
+
+                .naomi-post__text { padding-top: 4rem; }
+                .naomi-post__text p { max-width: none; }
+
+                .naomi-pillars > div + div::before,
+                .waraku-views > div + div::before { display: none; }
+
+                .waraku-views ul { flex-flow: row wrap; justify-content: center; }
+
+                .waraku-logos .pm-img,
+                .waraku-alternatives .pm-img { width: 70%; margin-inline: auto; }
+
+                .waraku-application__groups { width: 85%; margin-inline: auto; }
+
+                .waraku-shirts-title { margin-top: 0; }
+
+                .pm-heading--right { text-align: left; }
             }
         </style>
     </head>
@@ -935,7 +1533,8 @@
 
             <section class="third covers-title" data-theme="light" aria-label="Projects">
                 <div class="projects-grid">
-                    <article class="project-card" tabindex="0">
+                    <article class="project-card project-card--has-modal">
+                        <a class="project-card__link" href="#project-naomi" data-project-open="naomi" aria-haspopup="dialog" aria-label="Open project: Naomi Frigotto Photographer"></a>
                         <img src="assets/project-1.png" alt="Portrait from Naomi Frigotto’s photography identity" loading="lazy">
                         <div class="project-card__overlay">
                             <p class="project-card__tag project-card__tag--left">Design &amp; Strategy</p>
@@ -944,7 +1543,8 @@
                         </div>
                     </article>
 
-                    <article class="project-card" tabindex="0">
+                    <article class="project-card project-card--has-modal">
+                        <a class="project-card__link" href="#project-waraku" data-project-open="waraku" aria-haspopup="dialog" aria-label="Open project: ブラジル和楽歓喜会, Brazilian Students’ group logo"></a>
                         <img src="assets/project-2.jpg" alt="Waraku Kanki 2025 logo on a green and yellow gradient" loading="lazy">
                         <div class="project-card__overlay">
                             <p class="project-card__tag project-card__tag--left">Branding Design</p>
@@ -1126,6 +1726,287 @@
             <p class="site-footer__copy">© <span id="year">2026</span> SUZY.CREATING. ALL RIGHTS RESERVED.</p>
         </footer>
 
+        <!-- ================= Project modals ================= -->
+        <dialog class="pm" id="project-naomi" aria-labelledby="pm-naomi-title">
+            <button type="button" class="pm__dismiss" data-pm-close aria-label="Close project">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 4.2 15.8 15.8M4.2 15.8 15.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+
+            <article class="pm__panel">
+                <header class="pm-hero">
+                    <img class="pm-hero__img" src="assets/projects/naomi/header.webp" alt="Black-and-white portrait of Naomi Frigotto, with her name and a camera frame drawn over her face" width="1078" height="511">
+                    <img class="pm-swirl" src="assets/projects/naomi/swirl-burgundy.webp" alt="" style="--x: 544; --y: -84; --w: 993; --h: 877; --t: matrix(-1, 0, 0, 1, 0, 0);">
+                    <p class="pm-tag c-red">Design<br>&amp; Strategy</p>
+                    <p class="pm-tag pm-tag--right c-red">Figma, Notion, Photoshop, Procreate</p>
+                    <h2 class="pm-sr" id="pm-naomi-title">Naomi Frigotto Photographer</h2>
+                </header>
+
+                <section class="pm-sec pm-sec--black naomi-intro">
+                    <p>Naomi approached the project with an existing logo, “nostalgie.” French translation of “nostalgia,” the name refers to a sentimental connection to the past, often evoked through familiar sensations such as photography.</p>
+                    <p>Her brand positions photography not simply as a way to document time, but as a medium for evoking emotion — capturing and reinterpreting memories, and transforming the past into a lived, aesthetic experience.</p>
+                    <img class="pm-img" src="assets/projects/naomi/logo-grid.webp" alt="The “nostalgie.” logo with the subtitle “Artistic storytelling” drawn over its construction grid and rulers" width="1400" height="319" loading="lazy">
+                </section>
+
+                <section class="pm-sec pm-sec--gray pm-sec--flush-bottom">
+                    <img class="pm-swirl" src="assets/projects/naomi/swirl1-white.webp" alt="" style="--x: 1209.31; --y: 515.34; --w: 629.3; --h: 556.3; --t: rotate(-180deg);" loading="lazy">
+                    <p>To strengthen her positioning, the project was guided by two key questions:</p>
+                    <div class="pm-grid naomi-questions" style="margin-top: calc(46 * var(--s));">
+                        <p class="pm-pill">“How can my visual identity reflect and strengthen my photographic style?”</p>
+                        <p class="pm-pill">“What kind of content can engage my audience and support future bookings?”</p>
+                    </div>
+                    <p style="margin-top: calc(46 * var(--s));">In response, the project adopts an intentionally tactile and hands-on approach: by expanding on the concept of nostalgia, we developed a visual language that translates memory into form. As for the content strategy, we aimed to build a relationship of familiarity and trust with the public.</p>
+                    <h3 class="pm-cut c-light" style="margin-top: calc(100 * var(--s));">Design</h3>
+                </section>
+
+                <section class="pm-sec pm-sec--light pm-sec--flush-bottom">
+                    <img class="pm-swirl" src="assets/projects/naomi/swirl1-burgundy.webp" alt="" style="--x: -10.82; --y: 1449; --w: 584.4; --h: 516.6; --t: rotate(30.3687deg);" loading="lazy">
+                    <p>The design references scrapbook aesthetics through layered compositions, tactile paper textures, and polaroid-style framing, combined with organic elements such as dried flowers. The kanji <span lang="ja">中西</span>, drawn from her surname, is woven into this visual language as well — connecting her Japanese ancestry to the broader references that shape her photography, where Eastern and personal memory meet. Together, these choices evoke a sense of intimacy and lived experience, treating photography as something felt rather than simply observed.</p>
+
+                    <div class="pm-heading pm-heading--right" style="margin: calc(110 * var(--s)) 0 0;">
+                        <h3 class="pm-h">Introduction &amp; Service Catalog</h3>
+                        <p class="pm-label c-red">Instagram story</p>
+                    </div>
+                    <div class="pm-grid naomi-stories">
+                        <img class="pm-img pm-framed" src="assets/projects/naomi/story-cover.webp" alt="Instagram story cover: the “nostalgie.” logo above a black-and-white portrait of Naomi holding a camera" width="648" height="1122" loading="lazy">
+                        <img class="pm-img pm-framed" src="assets/projects/naomi/story-letter.webp" alt="Instagram story styled as a letter on crumpled paper, introducing Naomi’s photoshoots" width="640" height="1122" loading="lazy">
+                        <img class="pm-img pm-framed" src="assets/projects/naomi/story-portraits.webp" alt="Instagram story “Portrait Sessions”, with a film strip of portraits and the list of what every package includes" width="636" height="1118" loading="lazy">
+                    </div>
+
+                    <p class="pm-pill naomi-concept"><span>The concept positions photography as an emotional and relational practice, emphasizing <strong>memory, intimacy, and personal connection.</strong></span></p>
+
+                    <p style="margin-top: calc(76 * var(--s));">The visual project also responds to a broader contemporary context, where images are often immediate, automated, and overly refined. In contrast, the purpose intentionally embraces a slower, more tactile and imperfect aesthetic. It is emphasizing a sense of care, intimacy, and human approach.</p>
+                    <p>This perspective reinforces the idea of photography as something personal and affective, rather than purely optimized or performative.</p>
+
+                    <div class="naomi-post">
+                        <div class="naomi-post__media">
+                            <img class="pm-img pm-framed" src="assets/projects/naomi/post.webp" alt="Instagram post “Hi, I’m Naomi!”: Naomi on a cobbled street, surrounded by hand-lettered notes about her hobbies" width="866" height="1078" loading="lazy">
+                            <img class="naomi-post__phone" src="assets/projects/naomi/phone-post.webp" alt="" width="705" height="685" loading="lazy">
+                        </div>
+                        <div class="naomi-post__text">
+                            <div class="pm-heading pm-heading--right">
+                                <h3 class="pm-h">Who is Naomi?</h3>
+                                <p class="pm-label c-red">Instagram post</p>
+                            </div>
+                            <p>Considered one very essential content, the “About Me” information makes the public feel more empathetic and friendly about the one who is being presented. The very “hand-made” lettering work was chosen to give a personal approach, while they talk about Naomi’s personality as a whole, not only a photographer. This makes her more human, and creates identification with the clients.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="pm-cut c-red naomi-content-title" style="--lines: 2;">Content<br>Strategy</h3>
+                </section>
+
+                <section class="pm-sec pm-sec--red">
+                    <p>Rather than chasing the polished, fast-moving pace of most digital content, we wanted something quieter and more honest. Something that actually felt like it came from people. The goal was simple: build a genuine connection with the audience while still showing the craft and intention behind the work.</p>
+
+                    <p class="pm-pill naomi-trust-pill">Building trust</p>
+
+                    <div class="pm-grid naomi-pillars">
+                        <div>
+                            <p class="pm-pill">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="5.2" stroke="currentColor" stroke-width="1.5"/><path d="M21 22a9 9 0 0 0-18 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                Personality &amp; Presence
+                            </p>
+                            <p>Sharing personal perspectives, behind-the-scenes moments, and glimpses of the everyday creative process makes Naomi feel more real and familiar to the people following her work. It keeps photography rooted in something personal: a reminder that there's a person and a feeling behind every image. In a world of fast, filtered, and endlessly optimized content, leaning into the unpolished and unscripted is itself a way of connecting.</p>
+                        </div>
+                        <div>
+                            <p class="pm-pill">
+                                <svg viewBox="0 0 28 26" fill="none" aria-hidden="true"><path d="M1 14c0-4 0-6 1-7.5a4.5 4.5 0 0 1 1.6-1.6c1-.6 2.2-.9 4-.9.9 0 1.7-.7 1.8-1.5A3 3 0 0 1 12.4 0h4.4c1.3 0 2.4.9 2.7 2.2.2.8.9 1.5 1.8 1.5 1.8.1 3 .3 4 .9.6.4 1.2 1 1.6 1.6 1 1.5 1 3.5 1 7.6s0 6.1-1 7.6c-.4.6-1 1.2-1.6 1.6-1.5 1-3.6 1-7.8 1h-5.9c-4.2 0-6.3 0-7.8-1A4.5 4.5 0 0 1 1 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="14.4" cy="13.4" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M23.4 9.4h-1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                Process &amp; Transparency
+                            </p>
+                            <p>By showing behind-the-scenes content, editing stages, and production details, the care and skill behind the work becomes visible. It fits naturally with the project's principles and its nostalgic visual language, treating photography as something made, not generated. And when people see that process, they understand the work differently. The value becomes obvious, and so does the person behind it.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: calc(60 * var(--s));">Content ideas are being gathered and developed in Notion app, serving as a living document that evolves continuously alongside the project’s necessities and objectives.</p>
+                    <img class="pm-img pm-framed naomi-notion" src="assets/projects/naomi/notion.webp" alt="Notion board “Content Strategy for Naomi (nostagie.)” listing content ideas by type and category, with private columns blurred" width="1772" height="552" loading="lazy">
+                </section>
+
+                <section class="pm-sec pm-sec--ink">
+                    <img class="pm-swirl" src="assets/projects/naomi/swirl3-white.webp" alt="" style="--x: 401; --y: 388.18; --w: 1001; --h: 885; --t: rotate(-45.7635deg);" loading="lazy">
+                    <div class="naomi-profile">
+                        <div>
+                            <div class="pm-heading pm-heading--right">
+                                <h3 class="pm-h">Photographer Naomi</h3>
+                                <p class="pm-label c-gray">Profile picture</p>
+                            </div>
+                            <p>The profile picture was focusing on her eyes: her perspective, her way of seeing. This is reinforced literally by the blur applied outside a camera frame positioned over her face, pulling photography itself into the image. Also, the kanji <span lang="ja">中西</span> ties it back to the visual identity as a whole.</p>
+                        </div>
+                        <div class="naomi-profile__media">
+                            <img class="pm-img pm-framed" src="assets/projects/naomi/profile.webp" alt="Profile picture: black-and-white portrait of Naomi holding a camera, with a camera frame over her eyes and the kanji 中西 along the edge" width="862" height="862" loading="lazy">
+                            <img class="naomi-profile__phone" src="assets/projects/naomi/phone-profile.webp" alt="" width="451" height="612" loading="lazy">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pm-sec pm-sec--gray pm-thanks">
+                    <p>Thank you Naomi for trusting my work, and thank you for checking this project!</p>
+                    <p>Don’t forget to take a look at Naomi’s photography <a href="https://www.instagram.com/nostalgieonfilm" target="_blank" rel="noopener noreferrer">here!</a></p>
+                </section>
+
+                <footer class="pm-close-bar pm-sec--light">
+                    <button type="button" class="pm-close" data-pm-close>
+                        close
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 4.2 15.8 15.8M4.2 15.8 15.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </button>
+                </footer>
+            </article>
+        </dialog>
+
+        <dialog class="pm" id="project-waraku" aria-labelledby="pm-waraku-title">
+            <button type="button" class="pm__dismiss" data-pm-close aria-label="Close project">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 4.2 15.8 15.8M4.2 15.8 15.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+
+            <article class="pm__panel">
+                <header class="pm-hero">
+                    <img class="pm-hero__img" src="assets/projects/waraku/header.webp" alt="Waraku Kanki 2025 hand-lettered logo on a green-to-yellow gradient" width="940" height="446">
+                    <p class="pm-tag c-ink">Branding Design</p>
+                    <p class="pm-tag pm-tag--right c-ink" style="max-width: 13em;">Procreate, Linearity,<br>&amp; Adobe Photoshop</p>
+                </header>
+
+                <section class="pm-sec pm-sec--ink waraku-intro">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl3-gray.webp" alt="" style="--x: 680.455; --y: -84.435; --w: 836.84; --h: 919.86; --t: rotate(106.585deg);" loading="lazy">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl3-white.webp" alt="" style="--x: 442.6; --y: 803.65; --w: 1157.6; --h: 1023.4; --t: rotate(-91.0196deg);" loading="lazy">
+                    <h2 class="waraku-title" id="pm-waraku-title">
+                        <span lang="ja">ブラジル和楽歓喜会:</span>
+                        <span class="serif-italic">Group’s Visual Identity</span>
+                    </h2>
+                    <p class="waraku-lede">In order to support Brazilians students in Soka University, a Japanese school, WarakuKanki aims to create a network of support and companionship, with monthly activities.</p>
+                    <p class="pm-pill waraku-question">With diverse and unique characteristics Brazilians have, what defines what is this group’s identity?</p>
+                </section>
+
+                <section class="pm-sec pm-sec--light pm-sec--flush-bottom">
+                    <div class="pm-grid waraku-views">
+                        <div>
+                            <h3 class="pm-h c-red">Members define the group as...</h3>
+                            <ul>
+                                <li>A bit of home in the university and Japan</li>
+                                <li class="is-gray">Family</li>
+                                <li class="is-gray">Support</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="pm-h c-red">Brazilian Soka students see themselves as...</h3>
+                            <ul>
+                                <li>Unique</li>
+                                <li>Hard to define</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="pm-h c-red">In Japan, Brazilians looks like...</h3>
+                            <ul>
+                                <li>Diverse</li>
+                                <li>Not what expected</li>
+                            </ul>
+                            <p class="waraku-note">50% of Soka’s students from Brazil are <span class="c-red">Nikkeijin</span> (Japanese descents)!</p>
+                        </div>
+                    </div>
+                    <h3 class="pm-cut c-red">Design</h3>
+                </section>
+
+                <section class="pm-sec pm-sec--red">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl1-gray.webp" alt="" style="--x: 254.288; --y: 759.92; --w: 619.78; --h: 547.92; --t: matrix(0.265251, -0.96418, -0.96418, -0.265251, 0, 0);" loading="lazy">
+                    <h3 class="pm-h pm-heading pm-heading--center">The Typography</h3>
+                    <p>Being the first and the logo's central design decision, the typography was hand-lettered individually, with no two characters sharing the same style. This directly visualizes the group's core value: that each member brings a distinct background and personality. The variation is systematic, not decorative — it carries meaning.</p>
+
+                    <div class="waraku-sketches">
+                        <img class="pm-img" src="assets/projects/waraku/logo-sketches.webp" alt="Pencil sketches of the Waraku Kanki logo in many hand-lettering styles, inside circles and rectangles" width="1194" height="834" loading="lazy">
+                        <div>
+                            <div class="pm-heading pm-heading--right">
+                                <h3 class="pm-h">Logo sketches</h3>
+                                <p class="pm-label">Future logo</p>
+                            </div>
+                            <p>Tests drawn and explored individually, exploring different handwriting styles to build the variation the concept required. At that moment, the concept of the shape was yet to be decided.</p>
+                        </div>
+                    </div>
+
+                    <div class="pm-grid waraku-alternatives">
+                        <div>
+                            <div class="pm-heading pm-heading--right">
+                                <h3 class="pm-h">Alternatives</h3>
+                                <p class="pm-label">Future logo</p>
+                            </div>
+                            <p>Two directions were presented to the leadership team. The square offered no added meaning, while the circle directly referenced the Japanese flag.</p>
+                        </div>
+                        <img class="pm-img" src="assets/projects/waraku/alt-circle.webp" alt="Circular version of the Waraku Kanki 2025 logo" width="554" height="554" loading="lazy">
+                        <img class="pm-img" src="assets/projects/waraku/alt-square.webp" alt="Square version of the Waraku Kanki 2025 logo" width="554" height="554" loading="lazy">
+                    </div>
+                </section>
+
+                <section class="pm-sec pm-sec--gray">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl2-gray.webp" alt="" style="--x: 777.504; --y: 564; --w: 646.57; --h: 571.61; --t: rotate(20deg);" loading="lazy">
+                    <h3 class="pm-h pm-heading pm-heading--center c-red">The official logo for 2025</h3>
+                    <div class="pm-grid waraku-logos">
+                        <div>
+                            <img class="pm-img" src="assets/projects/waraku/logo-blue.webp" alt="Official logo in blue with a green year" width="554" height="554" loading="lazy">
+                            <p class="c-red">The shape</p>
+                            <p>references the Japanese flag: a circle that anchors the group within its host country, representing the resilience and adaptability of the students.</p>
+                        </div>
+                        <div>
+                            <img class="pm-img" src="assets/projects/waraku/logo-white.webp" alt="Official logo in white" width="554" height="554" loading="lazy">
+                            <p class="c-red">The colors</p>
+                            <p>pulled from the Brazilian flag, green and yellow: establishing the cultural origin of the community it represents.</p>
+                        </div>
+                        <div>
+                            <img class="pm-img" src="assets/projects/waraku/logo-green.webp" alt="Official logo in green with a yellow year" width="554" height="554" loading="lazy">
+                            <p class="c-red">The year</p>
+                            <p>reflects the group's annual leadership rotation. Each incoming team is a new edition of the group, so the year functions as a versioning element.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pm-sec pm-sec--light">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl3-gray.webp" alt="" style="--x: 717.893; --y: 1216.48; --w: 1032.87; --h: 913.12; --t: rotate(113.663deg);" loading="lazy">
+                    <img class="pm-swirl" src="assets/projects/waraku/swirl1-gray.webp" alt="" style="--x: 710; --y: 2726.59; --w: 710.6; --h: 628.21; --t: rotate(-82.5442deg);" loading="lazy">
+                    <h3 class="pm-h pm-heading--center c-red">Materials produced</h3>
+                    <img class="pm-img waraku-shirts" src="assets/projects/waraku/team-shirts.webp" alt="Two soccer-jersey team shirts, one yellow and one green, shown front and back: the university logo, the number 12 and the Waraku Kanki logo on the front, and ブラジル和楽歓喜会 down the back" width="1872" height="988" loading="lazy">
+                    <div class="pm-heading pm-heading--center waraku-shirts-title">
+                        <h3 class="pm-h">Team shirts</h3>
+                        <p class="pm-label c-red">2 models were made</p>
+                    </div>
+                    <p>Two color ways were produced, both using a soccer jersey cut — a direct reference to Brazilian soccer culture and the idea of the group as a team. Both pull from the Brazilian flag palette, carrying the same visual language as the logo into the group's uniform.</p>
+                    <p>Alongside the WarakuKanki logo, the front carries the university logo, with the number 12. The number marks the group's 12th year. On the back, the group's name is written in Japanese, tying the piece back to its host country.</p>
+
+                    <div class="waraku-application">
+                        <div class="waraku-application__groups">
+                            <img class="pm-img pm-framed" src="assets/projects/waraku/group-students.webp" alt="Group chat “Waraku Kanki 2025”, 40 members, with the logo on a green and yellow background" width="746" height="326" loading="lazy">
+                            <img class="pm-img pm-framed" src="assets/projects/waraku/group-parents.webp" alt="Group chat “Responsáveis Waraku Kanki 2025”, 43 members, with the logo on a red background" width="746" height="326" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="pm-heading pm-heading--right">
+                                <h3 class="pm-h">Application of logo</h3>
+                                <p class="pm-label c-red">Image to distinguish 2 different groups:<br>students &amp; parents</p>
+                            </div>
+                            <p>The parents' group uses a red background referencing Japan; the students' group keeps the Brazilian green and yellow. Same logo, two contexts, instantly recognizable.</p>
+                        </div>
+                    </div>
+
+                    <div class="pm-grid waraku-leaders">
+                        <img class="pm-img" src="assets/projects/waraku/leader-raul.webp" alt="Leadership card for Raul, secretary, with hand-written notes on a green and yellow chalkboard texture" width="888" height="503" loading="lazy">
+                        <img class="pm-img" src="assets/projects/waraku/leader-ian.webp" alt="Leadership card for Ian, secretary, with hand-written notes on a green and yellow chalkboard texture" width="888" height="503" loading="lazy">
+                        <img class="pm-img" src="assets/projects/waraku/leader-mizuki.webp" alt="Leadership card for Mizuki, in charge, with hand-written notes on a green and yellow chalkboard texture" width="888" height="503" loading="lazy">
+                        <img class="pm-img" src="assets/projects/waraku/leader-lucas.webp" alt="Leadership card for Lucas, in charge, with hand-written notes on a green and yellow chalkboard texture" width="888" height="503" loading="lazy">
+                    </div>
+                    <div class="pm-heading pm-heading--center">
+                        <h3 class="pm-h">Introducing the next leadership team</h3>
+                        <p class="pm-label c-red">Graphic presentation</p>
+                    </div>
+                    <p class="pm-big">Each member's portrait is accompanied by hand-written notes describing their individual characteristics, calling back to the lettering approach used in the logo. The result reinforces the group's core concept: that each person brings something distinct to the table. A functional piece for the community to get to know their new leaders, and a visual one that stays true to the project's identity.</p>
+
+                    <div class="pm-thanks" style="padding-bottom: calc(40 * var(--s));">
+                        <p class="pm-big">Thank you for checking this project, I was so happy to make this branding and be part of the leadership board.</p>
+                        <p class="pm-big">If you got interested in Soka University, you can check out about it <a href="https://www.soka.ac.jp" target="_blank" rel="noopener noreferrer">here</a>!</p>
+                    </div>
+                </section>
+
+                <footer class="pm-close-bar pm-sec--gray">
+                    <button type="button" class="pm-close" data-pm-close>
+                        close
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 4.2 15.8 15.8M4.2 15.8 15.8 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </button>
+                </footer>
+            </article>
+        </dialog>
+
         <script>
             /* ---------- Timeline ----------
                Each entry lists the years (buttons) it covers. Hovering, focusing
@@ -1290,6 +2171,67 @@
             updateNavTheme();
 
             document.getElementById("year").textContent = new Date().getFullYear();
+
+            /* ---------- Project modals ----------
+               Cards link to #project-<id>. Opening pushes that hash, so the
+               browser Back button closes the modal and the URL can be shared;
+               Esc, the × button, the "close" bar and a click outside the
+               panel close it too. */
+            const projectDialogs = Array.from(document.querySelectorAll("dialog.pm"));
+            let lastOpener = null;
+
+            const dialogForHash = () =>
+                projectDialogs.find((d) => "#" + d.id === location.hash) || null;
+
+            function openProject(dialog) {
+                if (!dialog || dialog.open) return;
+                projectDialogs.forEach((d) => d.open && d.close());
+                document.documentElement.classList.add("modal-open");
+                dialog.showModal();
+                dialog.scrollTop = 0;
+            }
+
+            function closeProject(dialog) {
+                if (dialog && dialog.open) dialog.close();
+            }
+
+            document.querySelectorAll("[data-project-open]").forEach((link) => {
+                link.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    lastOpener = link;
+                    const dialog = document.getElementById("project-" + link.dataset.projectOpen);
+                    history.pushState({ project: dialog.id }, "", "#" + dialog.id);
+                    openProject(dialog);
+                });
+            });
+
+            projectDialogs.forEach((dialog) => {
+                dialog.querySelectorAll("[data-pm-close]").forEach((btn) =>
+                    btn.addEventListener("click", () => closeProject(dialog)));
+
+                // the dialog itself is the scrolling backdrop around the panel
+                dialog.addEventListener("click", (event) => {
+                    if (event.target === dialog) closeProject(dialog);
+                });
+
+                dialog.addEventListener("close", () => {
+                    document.documentElement.classList.remove("modal-open");
+                    if (location.hash === "#" + dialog.id) {
+                        if (history.state && history.state.project === dialog.id) history.back();
+                        else history.replaceState(null, "", location.pathname + location.search);
+                    }
+                    if (lastOpener) lastOpener.focus({ preventScroll: true });
+                    lastOpener = null;
+                });
+            });
+
+            window.addEventListener("popstate", () => {
+                const target = dialogForHash();
+                projectDialogs.forEach((d) => d !== target && closeProject(d));
+                openProject(target);
+            });
+
+            openProject(dialogForHash());
         </script>
     </body>
 </html>
